@@ -1,3 +1,4 @@
+import { gmtsDesignations } from "@/lib/public-entity-claims";
 import type { Metadata } from "next";
 import Link from "next/link";
 import {
@@ -65,15 +66,7 @@ const capabilityMatrix = [
   { title: "Training & Change Enablement", icon: UsersRound },
 ];
 
-const certificationSignals = [
-  "Certified WOSB",
-  "Certified SDVOSB",
-  "8(a) partner channels",
-  "MBE - State of Maryland",
-  "NAICS 541512",
-  "NAICS 541511",
-  "NAICS 541190",
-];
+const certificationSignals = gmtsDesignations;
 
 const technologyStack = [
   "AWS",
@@ -467,7 +460,7 @@ export default async function ServicesPage() {
             <div className="about-overview-panel grid gap-8 p-8 sm:p-10">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                  Procurement Signals
+                  GMTS designations listed by GSA
                 </p>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

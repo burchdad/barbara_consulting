@@ -1,4 +1,5 @@
-import { normalizePublicContract } from "@/lib/public-contracts";
+import { normalizePublicContracts, normalizePublicContract } from "@/lib/public-contracts";
+import { normalizePublicPartnershipContact } from "@/lib/public-entity-claims";
 import { prisma } from "@/lib/prisma";
 import { ensureContentBaseline } from "@/lib/content-baseline";
 import { ensurePartnershipContactCompatibility } from "@/lib/partnership-contact-compatibility";
@@ -47,7 +48,7 @@ export async function getPublishedData() {
         settings,
         services,
         partners,
-        contracts: contracts.map(normalizePublicContract),
+        contracts: normalizePublicContracts(contracts),
         cases,
         leadership,
         testimonials,
@@ -136,9 +137,9 @@ export async function getPublicContractsPageData() {
         prisma.globalSetting.findFirst(),
       ]);
 
-      return { contracts: contracts.map(normalizePublicContract), settings };
+      return { contracts: normalizePublicContracts(contracts), procurementContracts: contracts.map(normalizePublicContract), settings };
     },
-    { contracts: [], settings: null },
+    { contracts: [], procurementContracts: [], settings: null },
   );
 }
 
@@ -153,7 +154,7 @@ export async function getPublicPartnershipsPageData() {
         prisma.partnershipContact.findMany({ where: { isPublished: true }, orderBy: [{ category: "asc" }, { displayOrder: "asc" }] }),
       ]);
 
-      return { partners, contacts };
+      return { partners, contacts: contacts.map(normalizePublicPartnershipContact) };
     },
     { partners: [], contacts: [] },
   );

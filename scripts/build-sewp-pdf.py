@@ -102,7 +102,7 @@ def footer(canvas, doc):
 
 para('NASA SEWP VI', 'H1')
 para('Gray Matters Technology Services, LLC | Category C', 'H2')
-para('WOSB / SDVOSB Certified | CMMI Level 3 Dev & ISO 9001 Certified')
+para(DATA['designationNotice'])
 para('Understanding the NASA SEWP VI contract', 'H2')
 for text in DATA['overview']:
     para(text)
@@ -220,9 +220,9 @@ writer.write(OUTPUT)
 # Verify generated content, document metadata, link destinations and logical order.
 reader = PdfReader(OUTPUT)
 text = re.sub(r'\s+', ' ', ' '.join(page.extract_text() for page in reader.pages))
-for required in [DATA['contractNumber'], *DATA['overview'], *(item['text'] for item in DATA['support'])]:
+for required in [DATA['contractNumber'], DATA['designationNotice'], *DATA['overview'], *(item['text'] for item in DATA['support'])]:
     assert re.sub(r'\s+', ' ', required) in text, required
-for stale in ['80TECH26DXXXX', 'TBD', 'acqu325isition', 'Digal', 'Audio-Visual(ITC/AV)']:
+for stale in ['SDVOSB', 'CMMI Level 3', 'ISO 9001', '80TECH26DXXXX', 'TBD', 'acqu325isition', 'Digal', 'Audio-Visual(ITC/AV)']:
     assert stale not in text, stale
 assert reader.trailer['/Root']['/Lang'] == 'en-US'
 assert reader.metadata.title

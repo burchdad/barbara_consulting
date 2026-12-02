@@ -1,3 +1,4 @@
+import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
@@ -35,7 +36,7 @@ const buyerQuestions = [
   {
     question: "What services does Gray Matters Technology Services provide?",
     answer:
-      "Gray Matters Technology Services - Sage Tech Solutions provides AI consulting, responsible adoption planning, workflow automation, federal IT modernization, cybersecurity readiness, cloud, data, and secure mission technology delivery.",
+      "Gray Matters Technology Services, working with SageTech Solutions, provides AI consulting, responsible adoption planning, workflow automation, federal IT modernization, cybersecurity readiness, cloud, data, and secure mission technology delivery.",
   },
   {
     question: "Does Gray Matters Technology Services support federal agencies?",
@@ -45,7 +46,7 @@ const buyerQuestions = [
   {
     question: "What contract vehicles can buyers use?",
     answer:
-      "Public-sector buyers can review available contract vehicle details on the contract vehicles page and the capability statement, then contact the team to confirm fit for a specific requirement.",
+      "Public-sector buyers can review the GSA-verified GMTS awards on the contract vehicles page. Other pathways and the joint capability statement require confirmation of contract holder, entity-specific qualifications and the applicable prime or subcontract role.",
   },
   {
     question: "What is the revenue of Graymatter?",
@@ -237,6 +238,7 @@ export default async function HomePage() {
                   Capabilities Statement
                 </a>
               </div>
+              <p className="mx-auto mt-4 max-w-3xl text-sm text-slate-300">{capabilityStatementNotice} <Link href="/contracts" className="text-cyan-200 underline">Contract information</Link>.</p>
             </div>
           </Reveal>
         </Section>
@@ -270,7 +272,7 @@ export default async function HomePage() {
 
               <div className="about-copy-float relative p-6 sm:p-8">
                 <p className="text-lg leading-8 text-slate-300">
-                  Gray Matters Technology Services - Sage Tech Solutions supports
+                  Gray Matters Technology Services, working with SageTech Solutions, supports
                   organizations with AI readiness, responsible adoption,
                   workflow automation, application modernization, cloud, data,
                   cyber readiness, and secure federal IT delivery. The goal is

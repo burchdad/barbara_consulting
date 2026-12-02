@@ -53,8 +53,7 @@ export default function SewpViPage() {
               <p className="mt-6 text-xl font-semibold text-cyan-100 sm:text-2xl">Solutions for Enterprise-Wide Procurement</p>
               <p className="mt-5 max-w-2xl text-base leading-8 text-slate-300">Gray Matters Technology Services, LLC</p>
               <div className="mt-6 flex flex-wrap gap-3 text-xs font-bold uppercase tracking-wider text-slate-200">
-                <span className="border border-cyan-200/20 bg-cyan-200/5 px-4 py-2">WOSB / SDVOSB Certified</span>
-                <span className="border border-cyan-200/20 bg-cyan-200/5 px-4 py-2">CMMI Level 3 Dev & ISO 9001 Certified</span>
+                <span className="border border-cyan-200/20 bg-cyan-200/5 px-4 py-2">{sewp.designationNotice}</span>
               </div>
             </div>
             <div className="border-l-2 border-cyan-300/60 pl-6">

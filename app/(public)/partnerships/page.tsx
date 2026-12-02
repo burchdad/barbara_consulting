@@ -58,7 +58,7 @@ export default async function PartnershipsPage() {
               </h1>
 
               <p className="mt-8 max-w-4xl text-lg leading-8 text-slate-200 sm:text-xl">
-                Gray Matters Technology Services - Sage Tech Solutions is
+                Gray Matters Technology Services, working with SageTech Solutions, is
                 supported by a focused network of senior advisors,
                 technologists, and teaming channels with direct federal
                 acquisition, modernization, cybersecurity, and mission delivery
@@ -176,6 +176,13 @@ export default async function PartnershipsPage() {
         </div>
       </Section>
 
+      <Section className="py-12">
+        <div className="about-overview-panel p-6 sm:p-8 text-base leading-7 text-slate-300">
+          <h2 className="text-xl font-bold text-white">GMTS and SageTech Solutions</h2>
+          <p className="mt-3">SageTech Solutions LLC publicly describes itself as the protégé to mentor GMTS. They are separately identified organizations; contract ownership, certifications and past-performance credit must be confirmed for the specific legal entity and prime or subcontract role. This description does not assert a legal merger or joint venture.</p>
+          <a className="mt-3 inline-block text-cyan-200 underline" href="https://www.sagetechllc.com/" target="_blank" rel="noreferrer">SageTech Solutions website</a>
+        </div>
+      </Section>
       <Section className="py-20 lg:py-28">
         <Reveal>
           <div className="about-overview-panel p-8 sm:p-10">

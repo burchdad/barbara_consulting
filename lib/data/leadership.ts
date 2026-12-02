@@ -9,9 +9,9 @@ export const leadershipSeed = [
     title: "CEO / Chief Strategy Officer",
     photoUrl: "/leadership/danielle-carr.webp",
     shortBio:
-      "Sets strategic direction for the combined Gray Matters Technology Services and Sage Tech Solutions platform.",
+      "Sets strategic direction for SageTech Solutions and its collaboration with Gray Matters Technology Services.",
     fullBio:
-      "Danielle Carr serves as CEO and Chief Strategy Officer, leading market expansion, AI-forward growth, and federal delivery alignment for Gray Matters Technology Services and Sage Tech Solutions.",
+      "Danielle Carr serves as CEO and Chief Strategy Officer of SageTech Solutions, supporting market expansion, AI-forward growth, and collaboration with Gray Matters Technology Services.",
     linkedInUrl: "https://www.linkedin.com",
     displayOrder: 1,
     isPublished: true,

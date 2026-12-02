@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 import { usePathname } from "next/navigation";
 import { Menu, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
@@ -85,10 +86,12 @@ export function SiteNav({ brand, capabilityStatementHref }: SiteNavProps) {
           <a
             href={capabilityStatementHref}
             download
+            aria-label="Joint capabilities statement PDF (entity attribution under review)"
+            title={capabilityStatementNotice}
             className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/50 bg-cyan-200/10 px-4 py-2 text-sm font-black uppercase tracking-[0.12em] text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.12)] transition hover:border-cyan-200 hover:bg-cyan-200/20 hover:text-white sm:px-5"
           >
-            <span className="hidden sm:inline">Capabilities Statement</span>
-            <span className="sm:hidden">PDF</span>
+            <span className="hidden sm:inline">Joint PDF (under review)</span>
+            <span className="sm:hidden">PDF*</span>
           </a>
 
           <button
