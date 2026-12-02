@@ -23,9 +23,9 @@ export const metadata: Metadata = {
   },
   description: siteConfig.meta.description,
   applicationName: siteConfig.shortName,
-  authors: [{ name: siteConfig.companyName, url: siteConfig.url }],
-  creator: siteConfig.companyName,
-  publisher: siteConfig.companyName,
+  authors: [{ name: siteConfig.shortName, url: siteConfig.url }],
+  creator: siteConfig.shortName,
+  publisher: siteConfig.shortName,
   keywords: [
     "AI consulting",
     "federal IT modernization",
@@ -87,10 +87,9 @@ export default function RootLayout({
       {
         "@type": "Organization",
         "@id": organizationId,
-        name: siteConfig.companyName,
+        name: siteConfig.shortName,
         alternateName: [
           siteConfig.shortName,
-          "SageTech Solutions",
           "Graymatterstech",
         ],
         url: siteConfig.url,
@@ -119,7 +118,7 @@ export default function RootLayout({
       {
         "@type": "ProfessionalService",
         "@id": serviceId,
-        name: siteConfig.companyName,
+        name: siteConfig.shortName,
         url: siteConfig.url,
         provider: { "@id": organizationId },
         areaServed: [

@@ -13,7 +13,8 @@ import { Section } from "@/components/ui/section";
 import { Reveal } from "@/components/public/reveal";
 import { siteConfig } from "@/lib/config/site";
 import { getPublicContractsPageData } from "@/lib/site-data";
-import { getPublicContractStatus } from "@/lib/public-contracts";
+import { getPublicContractStatus, getGsaVerification } from "@/lib/public-contracts";
+import { gmtsDesignations, gmtsUei } from "@/lib/public-entity-claims";
 
 export const metadata: Metadata = {
   title: "Contract Vehicles",
@@ -27,7 +28,7 @@ export const metadata: Metadata = {
 const procurementPoints = [
   {
     title: "Certified Access",
-    body: "WOSB and SDVOSB status, partner channels, and relevant NAICS alignment support practical acquisition conversations.",
+    body: "GSA lists GMTS as an SBA-certified WOSB and EDWOSB. Confirm any additional entity-specific designations for each procurement.",
     icon: ClipboardCheck,
   },
   {
@@ -37,7 +38,7 @@ const procurementPoints = [
   },
   {
     title: "Trusted Delivery",
-    body: "More than two decades of federal performance support clear procurement conversations with agencies and teaming partners.",
+    body: "Discuss relevant experience, applicable contract scope and the performing entity with the procurement team.",
     icon: ShieldCheck,
   },
 ];
@@ -54,15 +55,7 @@ const supportAreas = [
   "Logistics support",
 ];
 
-const procurementSignals = [
-  "Certified WOSB",
-  "Certified SDVOSB",
-  "8(a) partner channels",
-  "MBE - State of Maryland",
-  "NAICS 541512",
-  "NAICS 541511",
-  "NAICS 541190",
-];
+const procurementSignals = gmtsDesignations;
 
 const pastClients = [
   "CIO",
@@ -76,20 +69,20 @@ const pastClients = [
 ];
 
 export default async function ContractsPage() {
-  const { contracts, settings } = await getPublicContractsPageData();
+  const { contracts, procurementContracts, settings } = await getPublicContractsPageData();
 
   const heroImageUrl =
     settings?.contractsHeroImageUrl || siteConfig.media.contractsHeroImageUrl;
   const publishedContracts = contracts;
   const agencyExperience = [...new Set(publishedContracts.map((contract) => contract.agency))].slice(0, 7);
-  const procurementContacts = publishedContracts
+  const procurementContacts = procurementContracts
     .map((contract) => ({
       name: contract.programManager,
       title: contract.name,
       email: contract.email,
       phone: contract.phone,
     }))
-    .filter((contact, index, list) => list.findIndex((item) => item.email === contact.email && item.phone === contact.phone) === index);
+    .filter((contact, index, list) => list.findIndex((item) => item.email.toLowerCase() === contact.email.toLowerCase() && item.phone.replace(/\D/g, "") === contact.phone.replace(/\D/g, "")) === index);
 
   return (
     <HomepageCinematicScene
@@ -219,13 +212,18 @@ export default async function ContractsPage() {
                 Acquisition paths built for federal speed.
               </h2>
               <p className="mt-5 text-lg leading-8 text-slate-300">
-                Review contract vehicles, agency details, and current contract status.
+                GSA-verified GMTS awards are identified below (UEI {gmtsUei}). Other procurement pathways are company-reported; confirm the current holder, ordering eligibility and prime or subcontract role with the team.
+              </p>
+              <p className="mt-3 text-base leading-7 text-slate-300">
+                The joint capability statement lists GSA MOBIS, MDA SHIELD MA-IDIQ, Navy SeaPort NxG, DHS EAGLE II and CATS under subcontractor contract vehicles. These are company-reported teaming pathways, not identified here as prime awards or independently verified access. Confirm the prime contractor, performing entity and current scope before relying on them.
               </p>
             </div>
 
             {publishedContracts.length ? (
               <div className="mt-10 grid gap-4 md:grid-cols-2">
-                {publishedContracts.map((contract) => (
+                {publishedContracts.map((contract) => {
+                  const verification = getGsaVerification(contract);
+                  return (
                   <article key={contract.id} className="min-w-0 border border-white/10 bg-black/25 p-5 sm:p-6">
                     <dl className="space-y-5 break-words">
                       <div>
@@ -248,9 +246,17 @@ export default async function ContractsPage() {
                         <dt className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Summary</dt>
                         <dd className="mt-2 whitespace-pre-line text-sm leading-6 text-slate-300">{contract.summary}</dd>
                       </div>
+                      <div>
+                        <dt className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Entity &amp; access</dt>
+                        <dd className="mt-2 text-sm leading-6 text-slate-200">
+                          {verification ? (
+                            <>{verification.holder}. <a className="text-cyan-200 underline" href={verification.url} target="_blank" rel="noreferrer">Verify in GSA eLibrary</a>.</>
+                          ) : "Company-reported pathway. Confirm the applicable holder and prime or subcontract role with the procurement team."}
+                        </dd>
+                      </div>
                     </dl>
                   </article>
-                ))}
+                ); })}
               </div>
             ) : (
               <p className="mt-10 text-base leading-7 text-slate-300">
@@ -301,7 +307,7 @@ export default async function ContractsPage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                    Certification Vehicles
+                    GMTS designations listed by GSA
                   </p>
                   <div className="mt-4 grid gap-3">
                     {procurementSignals.map((signal) => (
@@ -317,7 +323,7 @@ export default async function ContractsPage() {
 
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                    Federal Experience
+                    Contracting Agencies
                   </p>
                   <div className="mt-4 grid gap-3">
                     {agencyExperience.map((agency) => (
@@ -341,18 +347,16 @@ export default async function ContractsPage() {
         <Reveal variant="tiltRight">
           <div className="about-overview-panel p-8 sm:p-10">
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
-              Past Clients
+              Reported Client Experience
             </p>
 
             <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
               <h2 className="mt-3 text-5xl font-black uppercase leading-[0.95] text-white sm:text-6xl">
-                Proven support across public and mission environments.
+                Experience across public and mission environments.
               </h2>
 
               <p className="text-lg leading-8 text-slate-300">
-                Client experience reflects work across federal, public-sector,
-                intelligence, finance, education, agriculture, and Navy mission
-                environments.
+                Company-reported experience across federal mission environments. The performing legal entity, prime or subcontract role, and contract-specific past performance must be confirmed before relying on these examples for qualification.
               </p>
             </div>
 

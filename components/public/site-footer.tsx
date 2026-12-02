@@ -1,3 +1,4 @@
+import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
@@ -79,6 +80,7 @@ export async function SiteFooter() {
             <Link href="/services" className="hover:text-cyan-200">Services</Link>
             <Link href="/contracts" className="hover:text-cyan-200">Contract Vehicles</Link>
             <a href={capabilityStatementHref} download className="hover:text-cyan-200">Capabilities Statement</a>
+            <p className="text-xs leading-5 text-slate-400">{capabilityStatementNotice}</p>
             <Link href="/privacy" className="hover:text-cyan-200">Privacy</Link>
             <Link href="/admin/login" className="hover:text-cyan-200">Login</Link>
           </nav>

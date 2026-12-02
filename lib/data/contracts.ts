@@ -25,7 +25,7 @@ export const contractsSeed = [
   },
   {
     id: "seed-gsa-mas-schedule",
-    name: "GSA MAS Schedule",
+    name: "GSA Multiple Award Schedule (MAS)",
     contractNumber: "GS-35F-290CA",
     agency: "GSA",
     period: "Active",
@@ -35,7 +35,7 @@ export const contractsSeed = [
     email: "Bgray@graymatterstech.com",
     phone: "202-420-1767",
     summary:
-      "Modernization support for software development, systems integration, ServiceNow, help desk, O&M, reporting, and secure workflow delivery.",
+      "GMTS holds this GSA Multiple Award Schedule. Listed SINs: 54151S and OLM. Current option ends April 13, 2030; ultimate contract end April 13, 2035.",
     scope:
       "AI-agile delivery, API integration, web application modernization, low-code automation, tiered support, transition processing, and performance reporting.",
     isPublished: true,

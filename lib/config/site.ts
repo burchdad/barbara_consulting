@@ -12,9 +12,9 @@ export const siteConfig = {
     eyebrow: "AI Strategy, Federal IT, and Secure Modernization",
     headline: "AI-forward technology delivery for complex mission teams.",
     subtext:
-      "Gray Matters Technology Services - Sage Tech Solutions helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
+      "Gray Matters Technology Services, working with SageTech Solutions, helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
     trustBadge:
-      "WOSB and SDVOSB delivery partner with more than two decades of federal performance",
+      "GMTS is listed by GSA as an SBA-certified WOSB and EDWOSB.",
     ctaPrimary: "Get in Touch",
     ctaSecondary: "Capabilities Statement",
   },
@@ -34,7 +34,7 @@ export const siteConfig = {
     paragraphs: [
       "Gray Matters Technology Services is a highly skilled, highly qualified, small business. Our philosophy is based on teamwork and integrity; our employees are the backbone of our company. GMTS has a vision: build quality products while delivering service innovation.",
       "GMTS engineers operate using best practices and creative innovation; they understand how to minimize the expected learning curve associated with implementing new ideas and concepts. GMTS has strong financials and a solid business infrastructure that enables us to fully support our clients immediately after contract award.",
-      "We implement a top-down approach to assist management at all levels of project and program management. GMTS holds CMMI Level 3 and ISO 9001 certifications, and is well versed in implementing personnel security standards; 100% of our existing team members have over 20 years of federal experience.",
+      "We implement a top-down approach to assist management at all levels of project and program management. GMTS emphasizes quality management and personnel security standards. Contact GMTS to confirm current certifications, their scope and relevant team qualifications.",
     ],
   },
 

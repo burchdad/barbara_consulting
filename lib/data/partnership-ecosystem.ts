@@ -16,7 +16,7 @@ export const keyAdvisors: PartnershipContact[] = [
 
 export const keyTechnologists: PartnershipContact[] = [
   { name: "Torreon Creekmore", organization: "C-more Consulting" },
-  { name: "Bill Pratt", organization: "Gov-IT Works, former CTO DHS" },
+  { name: "Bill Pratt", organization: "Gov-IT Works, Former Director, Enterprise Technology Governance, DHS" },
   { name: "Royce Allen", organization: "former CIO, Dept. of Commerce" },
   { name: "Darryl Peek", organization: "Elastic, former Sr. Program Director DHS" },
   { name: "Avery Muse", organization: "The Muse Group, former Deputy CIO, HHS OIT" },
