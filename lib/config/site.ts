@@ -4,7 +4,7 @@
 
 export const siteConfig = {
   url: "https://www.graymatterstech.com",
-  companyName: "Gray Matters Technology Services - Sage Tech Solutions",
+  companyName: "Gray Matters Technology Services",
   shortName: "Gray Matters Technology Services",
   tagline: "AI-Forward Federal Technology Delivery",
 
@@ -12,7 +12,7 @@ export const siteConfig = {
     eyebrow: "AI Strategy, Federal IT, and Secure Modernization",
     headline: "AI-forward technology delivery for complex mission teams.",
     subtext:
-      "Gray Matters Technology Services, working with SageTech Solutions, helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
+      "Gray Matters Technology Services helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
     trustBadge:
       "GMTS is listed by GSA as an SBA-certified WOSB and EDWOSB.",
     ctaPrimary: "Get in Touch",
@@ -42,11 +42,11 @@ export const siteConfig = {
     email: "time@graymatterstech.com",
     phone: "301-966-7523",
     address:
-      "Corporate Headquarters: 10011 Nicol Court E, Bowie, MD 20721 | Satellite Office: 9711 Washingtonian Blvd, Ste 550, Gaithersburg, MD 20878 | Fax: 240-206-8796",
+      "Corporate Headquarters: 10011 Nicol Court E, Bowie, MD 20721 | Fax: 240-206-8796",
   },
 
   media: {
-    capabilityStatementUrl: "/capabilities/joint-capability-statement.pdf",
+    capabilityStatementUrl: "/capabilities/gmts-capability-statement.pdf",
     aboutHeroImageUrl:
       "https://images.unsplash.com/photo-1677442136019-21780ecad995?auto=format&fit=crop&w=2200&q=85",
     caseStudiesHeroImageUrl:
@@ -71,14 +71,14 @@ export const siteConfig = {
     statement:
       "AI-forward federal technology delivery across modernization, automation, cybersecurity, cloud, data, and mission support.",
     ctaHeadline:
-      "Connect with Gray Matters Technology Services - Sage Tech Solutions to identify practical AI opportunities and build a clear modernization path.",
+      "Connect with Gray Matters Technology Services to identify practical AI opportunities and build a clear modernization path.",
     ctaButtonLabel: "Schedule a Consultation",
   },
 
   globalImpact: {
     eyebrow: "AI Impact",
     headline: "Practical Intelligence for Everyday Operations",
-    body: "Gray Matters Technology Services - Sage Tech Solutions helps leaders move from AI curiosity to useful adoption through strategy, process clarity, automation planning, and team enablement.",
+    body: "Gray Matters Technology Services helps leaders move from AI curiosity to useful adoption through strategy, process clarity, automation planning, and team enablement.",
     stats: [
       { label: "Core Service Areas", value: "6" },
       { label: "Advisory Focus", value: "AI" },
@@ -106,7 +106,7 @@ export const siteConfig = {
   },
 
   meta: {
-    title: "Gray Matters Technology Services - Sage Tech Solutions | AI Consulting",
+    title: "Gray Matters Technology Services | AI Consulting",
     description:
       "AI consulting, federal IT modernization, cybersecurity readiness, workflow automation, and secure mission technology delivery for agencies and public-sector partners.",
   },

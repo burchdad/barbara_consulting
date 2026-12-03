@@ -16,7 +16,7 @@ import { getPublicCareersPageData } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "Careers",
   description:
-    "Explore careers with Gray Matters Technology Services - Sage Tech Solutions supporting responsible AI, secure systems, and federal mission technology delivery.",
+    "Explore careers with Gray Matters Technology Services supporting responsible AI, secure systems, and federal mission technology delivery.",
   alternates: {
     canonical: "/careers",
   },
