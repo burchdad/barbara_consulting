@@ -17,6 +17,7 @@ import {
   positioningSignals,
 } from "@/lib/data/partnership-ecosystem";
 import { getPublicPartnershipsPageData } from "@/lib/site-data";
+import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 
 export const metadata: Metadata = {
   title: "Partnerships",
@@ -78,9 +79,10 @@ export default async function PartnershipsPage() {
                   download
                   className="premium-button rounded-full border border-white/35 bg-white/5 px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-white backdrop-blur transition hover:border-cyan-200 hover:text-cyan-100"
                 >
-                  Capabilities Statement
+                  Joint Capability Statement (under review)
                 </a>
               </div>
+              <p className="mt-4 text-sm leading-6 text-slate-300">{capabilityStatementNotice} <Link href="/contracts" className="text-cyan-200 underline">Contract information</Link>.</p>
             </div>
           </Reveal>
         </Section>
@@ -179,7 +181,7 @@ export default async function PartnershipsPage() {
       <Section className="py-12">
         <div className="about-overview-panel p-6 sm:p-8 text-base leading-7 text-slate-300">
           <h2 className="text-xl font-bold text-white">GMTS and SageTech Solutions</h2>
-          <p className="mt-3">SageTech Solutions LLC publicly describes itself as the protégé to mentor GMTS. They are separately identified organizations; contract ownership, certifications and past-performance credit must be confirmed for the specific legal entity and prime or subcontract role. This description does not assert a legal merger or joint venture.</p>
+          <p className="mt-3">SageTech Solutions LLC publicly describes itself as the protégé to mentor GMTS. They are separately identified organizations; contract ownership, certifications and past-performance credit must be confirmed for the specific legal entity and prime or subcontract role. This description does not assert a legal merger or joint venture. <Link href="/contracts" className="text-cyan-200 underline">Review separate entity designations and contract pathways</Link>.</p>
           <a className="mt-3 inline-block text-cyan-200 underline" href="https://www.sagetechllc.com/" target="_blank" rel="noreferrer">SageTech Solutions website</a>
         </div>
       </Section>
