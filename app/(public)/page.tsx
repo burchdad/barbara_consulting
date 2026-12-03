@@ -36,7 +36,7 @@ const buyerQuestions = [
   {
     question: "What services does Gray Matters Technology Services provide?",
     answer:
-      "Gray Matters Technology Services, working with SageTech Solutions, provides AI consulting, responsible adoption planning, workflow automation, federal IT modernization, cybersecurity readiness, cloud, data, and secure mission technology delivery.",
+      "Gray Matters Technology Services provides AI consulting, responsible adoption planning, workflow automation, federal IT modernization, cybersecurity readiness, cloud, data, and secure mission technology delivery.",
   },
   {
     question: "Does Gray Matters Technology Services support federal agencies?",
@@ -46,7 +46,7 @@ const buyerQuestions = [
   {
     question: "What contract vehicles can buyers use?",
     answer:
-      "Public-sector buyers can review the GSA-verified GMTS awards on the contract vehicles page. Other pathways and the joint capability statement require confirmation of contract holder, entity-specific qualifications and the applicable prime or subcontract role.",
+      "Public-sector buyers can review the GSA-verified GMTS awards on the contract vehicles page. Other pathways and the capability statement require confirmation of contract holder, entity-specific qualifications and the applicable prime or subcontract role.",
   },
   {
     question: "What is the revenue of Graymatter?",
@@ -201,15 +201,6 @@ export default async function HomePage() {
               <div className="mx-auto mb-10 inline-flex flex-col gap-3 border border-cyan-200/20 bg-black/35 p-3 shadow-[0_24px_80px_rgba(34,211,238,0.1)] backdrop-blur sm:flex-row sm:items-center sm:p-4">
                 <Logo companyName="Gray Matters Technology Services" className="w-60 sm:w-80" />
 
-                <div className="hidden h-16 w-px bg-cyan-200/30 sm:block" />
-
-                <div className="flex h-28 w-28 items-center justify-center bg-white p-2 sm:h-32 sm:w-32">
-                  <img
-                    src="/sagetech-logo-tight.png"
-                    alt="SageTech Solutions"
-                    className="max-h-full max-w-full object-contain"
-                  />
-                </div>
               </div>
 
               <p className="mb-5 text-xs font-bold uppercase tracking-[0.35em] text-cyan-200">{heroEyebrow}</p>
@@ -272,7 +263,7 @@ export default async function HomePage() {
 
               <div className="about-copy-float relative p-6 sm:p-8">
                 <p className="text-lg leading-8 text-slate-300">
-                  Gray Matters Technology Services, working with SageTech Solutions, supports
+                  Gray Matters Technology Services supports
                   organizations with AI readiness, responsible adoption,
                   workflow automation, application modernization, cloud, data,
                   cyber readiness, and secure federal IT delivery. The goal is
@@ -315,8 +306,7 @@ export default async function HomePage() {
               Answers for agencies comparing AI and federal IT partners.
             </h2>
             <p className="mt-6 text-lg leading-8 text-slate-300">
-              These answers summarize how Gray Matters Technology Services -
-              Sage Tech Solutions should be evaluated by buyers looking for AI
+              These answers summarize how Gray Matters Technology Services should be evaluated by buyers looking for AI
               adoption, secure modernization, contract access, and practical
               mission support.
             </p>

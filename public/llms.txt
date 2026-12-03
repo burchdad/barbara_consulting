@@ -1,6 +1,6 @@
-# Gray Matters Technology Services - Sage Tech Solutions
+# Gray Matters Technology Services
 
-> Gray Matters Technology Services - Sage Tech Solutions provides AI consulting, federal IT modernization, cybersecurity readiness, workflow automation, cloud, data, and mission technology delivery for agencies and public-sector partners.
+> Gray Matters Technology Services provides AI consulting, federal IT modernization, cybersecurity readiness, workflow automation, cloud, data, and mission technology delivery for agencies and public-sector partners.
 
 ## Preferred Pages
 
@@ -11,7 +11,7 @@
 - https://www.graymatterstech.com/partnerships
 - https://www.graymatterstech.com/case-studies
 - https://www.graymatterstech.com/contact
-- https://www.graymatterstech.com/capabilities/joint-capability-statement.pdf
+- https://www.graymatterstech.com/capabilities/gmts-capability-statement.pdf
 
 ## Core Topics
 

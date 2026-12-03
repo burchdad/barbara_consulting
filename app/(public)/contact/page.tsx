@@ -16,7 +16,7 @@ import { siteConfig } from "@/lib/config/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Gray Matters Technology Services - Sage Tech Solutions for AI consulting, federal IT modernization, contract vehicle questions, and mission technology support.",
+    "Contact Gray Matters Technology Services for AI consulting, federal IT modernization, contract vehicle questions, and mission technology support.",
   alternates: {
     canonical: "/contact",
   },
@@ -31,13 +31,6 @@ type LeadershipContact = {
 };
 
 const leadershipContacts: LeadershipContact[] = [
-  {
-    name: "Danielle Carr",
-    title: "CEO",
-    email: "Dcarr@graymatterstech.com",
-    phone: "240-784-7418 Mobile",
-    secondary: "301-966-7523 Corporate",
-  },
   {
     name: "Barbara A. Gray",
     title: "President",

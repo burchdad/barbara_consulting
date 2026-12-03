@@ -4,19 +4,6 @@
 
 export const leadershipSeed = [
   {
-    id: "seed-danielle-carr",
-    name: "Danielle Carr",
-    title: "CEO / Chief Strategy Officer",
-    photoUrl: "/leadership/danielle-carr.webp",
-    shortBio:
-      "Sets strategic direction for SageTech Solutions and its collaboration with Gray Matters Technology Services.",
-    fullBio:
-      "Danielle Carr serves as CEO and Chief Strategy Officer of SageTech Solutions, supporting market expansion, AI-forward growth, and collaboration with Gray Matters Technology Services.",
-    linkedInUrl: "https://www.linkedin.com",
-    displayOrder: 1,
-    isPublished: true,
-  },
-  {
     id: "seed-barbara-gray",
     name: "Barbara A. Gray",
     title: "President of Operations",
@@ -76,7 +63,7 @@ export const leadershipSeed = [
     shortBio:
       "Supports contract operations, procurement coordination, and federal business administration.",
     fullBio:
-      "Alexis Muse supports federal contract operations across Gray Matters Technology Services and Sage Tech Solutions, helping align procurement, compliance, and delivery needs.",
+      "Alexis Muse supports federal contract operations for Gray Matters Technology Services, helping align procurement, compliance, and delivery needs.",
     linkedInUrl: "https://www.linkedin.com",
     displayOrder: 6,
     isPublished: true,

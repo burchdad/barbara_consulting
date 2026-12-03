@@ -14,7 +14,7 @@ import { Reveal } from "@/components/public/reveal";
 import { siteConfig } from "@/lib/config/site";
 import { getPublicContractsPageData } from "@/lib/site-data";
 import { getPublicContractStatus, getGsaVerification } from "@/lib/public-contracts";
-import { gmtsDesignations, gmtsUei, sageTechUei, sageTechCage, sageTechSbaProfile, sageTechReportedDesignations } from "@/lib/public-entity-claims";
+import { gmtsDesignations, gmtsUei } from "@/lib/public-entity-claims";
 
 export const metadata: Metadata = {
   title: "Contract Vehicles",
@@ -323,16 +323,6 @@ export default async function ContractsPage() {
 
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                    SageTech Solutions LLC — company-reported designations
-                  </p>
-                  <p className="mt-2 text-sm leading-6 text-slate-300">UEI {sageTechUei} · CAGE {sageTechCage}</p>
-                  <ul className="mt-4 grid gap-3">
-                    {sageTechReportedDesignations.map((signal) => (
-                      <li key={signal} className="border border-white/10 bg-black/25 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-200">{signal}</li>
-                    ))}
-                  </ul>
-                  <p className="mt-4 text-sm leading-6 text-slate-300">Company-reported only; current SBA certification status has not been independently verified. <a href={sageTechSbaProfile} target="_blank" rel="noreferrer" className="text-cyan-200 underline">Check SageTech’s SBA profile</a> and confirm eligibility for the specific procurement. These designations are not attributed to GMTS.</p>
-                  <p className="mt-8 text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
                     Contracting Agencies
                   </p>
                   <div className="mt-4 grid gap-3">
