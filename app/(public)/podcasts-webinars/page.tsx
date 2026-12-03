@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 import { CalendarClock, Headphones, Radio, Video } from "lucide-react";
 
 import { HomepageCinematicScene } from "@/components/public/homepage-cinematic-scene";
@@ -77,9 +78,10 @@ export default function PodcastsWebinarsPage() {
                   download
                   className="premium-button rounded-full border border-white/35 bg-white/5 px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-white backdrop-blur transition hover:border-cyan-200 hover:text-cyan-100"
                 >
-                  Capabilities Statement
+                  Joint Capability Statement (under review)
                 </a>
               </div>
+              <p className="mt-4 text-sm leading-6 text-slate-300">{capabilityStatementNotice} <Link href="/contracts" className="text-cyan-200 underline">Contract information</Link>.</p>
             </div>
           </Reveal>
         </Section>

@@ -14,7 +14,7 @@ import { Reveal } from "@/components/public/reveal";
 import { siteConfig } from "@/lib/config/site";
 import { getPublicContractsPageData } from "@/lib/site-data";
 import { getPublicContractStatus, getGsaVerification } from "@/lib/public-contracts";
-import { gmtsDesignations, gmtsUei } from "@/lib/public-entity-claims";
+import { gmtsDesignations, gmtsUei, sageTechUei, sageTechCage, sageTechSbaProfile, sageTechReportedDesignations } from "@/lib/public-entity-claims";
 
 export const metadata: Metadata = {
   title: "Contract Vehicles",
@@ -215,7 +215,7 @@ export default async function ContractsPage() {
                 GSA-verified GMTS awards are identified below (UEI {gmtsUei}). Other procurement pathways are company-reported; confirm the current holder, ordering eligibility and prime or subcontract role with the team.
               </p>
               <p className="mt-3 text-base leading-7 text-slate-300">
-                The joint capability statement lists GSA MOBIS, MDA SHIELD MA-IDIQ, Navy SeaPort NxG, DHS EAGLE II and CATS under subcontractor contract vehicles. These are company-reported teaming pathways, not identified here as prime awards or independently verified access. Confirm the prime contractor, performing entity and current scope before relying on them.
+                GMTS reports subcontracting pathways through GSA MOBIS, MDA SHIELD MA-IDIQ, Navy SeaPort NxG, DHS EAGLE II and CATS. These are GMTS-reported subcontract roles, not prime awards or independently verified current access. Confirm the prime contractor, applicable scope and ordering eligibility before relying on them.
               </p>
             </div>
 
@@ -323,6 +323,16 @@ export default async function ContractsPage() {
 
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
+                    SageTech Solutions LLC — company-reported designations
+                  </p>
+                  <p className="mt-2 text-sm leading-6 text-slate-300">UEI {sageTechUei} · CAGE {sageTechCage}</p>
+                  <ul className="mt-4 grid gap-3">
+                    {sageTechReportedDesignations.map((signal) => (
+                      <li key={signal} className="border border-white/10 bg-black/25 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-200">{signal}</li>
+                    ))}
+                  </ul>
+                  <p className="mt-4 text-sm leading-6 text-slate-300">Company-reported only; current SBA certification status has not been independently verified. <a href={sageTechSbaProfile} target="_blank" rel="noreferrer" className="text-cyan-200 underline">Check SageTech’s SBA profile</a> and confirm eligibility for the specific procurement. These designations are not attributed to GMTS.</p>
+                  <p className="mt-8 text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
                     Contracting Agencies
                   </p>
                   <div className="mt-4 grid gap-3">
@@ -347,7 +357,7 @@ export default async function ContractsPage() {
         <Reveal variant="tiltRight">
           <div className="about-overview-panel p-8 sm:p-10">
             <p className="text-xs uppercase tracking-[0.3em] text-cyan-300">
-              Reported Client Experience
+              Reported GMTS Client Experience
             </p>
 
             <div className="grid gap-8 lg:grid-cols-[0.95fr_1.05fr] lg:items-end">
@@ -356,7 +366,7 @@ export default async function ContractsPage() {
               </h2>
 
               <p className="text-lg leading-8 text-slate-300">
-                Company-reported experience across federal mission environments. The performing legal entity, prime or subcontract role, and contract-specific past performance must be confirmed before relying on these examples for qualification.
+                These examples are reported by the procurement team as GMTS experience, with final entity attribution pending confirmation. Confirm the performing entity, prime or subcontract role, and contract-specific past performance before relying on these examples for qualification.
               </p>
             </div>
 
