@@ -207,3 +207,15 @@ model GlobalSetting {
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
 }
+
+model NewsAnnouncement {
+  id           String   @id @default(cuid())
+  title        String   @db.VarChar(120)
+  summary      String   @db.VarChar(350)
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
+}

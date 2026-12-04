@@ -42,6 +42,7 @@ global.prisma = {
 Object.assign(globalThis, { React });
 
 async function main() {
+  process.env.VERCEL_ENV = "preview";
   const Contracts = (await import("../app/(public)/contracts/page")).default;
   const Partnerships = (await import("../app/(public)/partnerships/page")).default;
   const Home = (await import("../app/(public)/page")).default;
@@ -67,6 +68,16 @@ async function main() {
   const home = renderToStaticMarkup(await Home());
   assert.doesNotMatch(home, excluded);
   assert.match(home, /gmts-capability-statement.pdf/);
+  assert.match(home, /Latest news/);
+  assert.match(home, /GMTS Cybersecurity Academy/);
+  assert.match(home, /greyaivideo.mp4/);
+  const News = (await import("../app/(public)/news/page")).default;
+  const news = renderToStaticMarkup(await News());
+  assert.match(news, /January 3, 2027/);
+  assert.match(news, /St\. Kitts and Nevis/);
+  assert.match(news, /CUMTO/);
+  assert.match(news, /SBTTAC/);
+  assert.doesNotMatch(news, excluded);
   assert.equal((home.match(/GSA Multiple Award Schedule \(MAS\)/g) ?? []).length, 1);
   assert.match(home, /GSA OASIS\+ 8\(a\)/);
   const About = (await import("../app/(public)/about/page")).default;

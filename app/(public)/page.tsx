@@ -16,6 +16,8 @@ import { JsonLd } from "@/components/public/json-ld";
 import { Reveal } from "@/components/public/reveal";
 import { HomepageCinematicScene } from "@/components/public/homepage-cinematic-scene";
 import { getPublishedData } from "@/lib/site-data";
+import { getPublishedNews } from "@/lib/news";
+import { NewsTicker } from "@/components/public/news-ticker";
 import { siteConfig } from "@/lib/config/site";
 
 const featuredAudience = [
@@ -134,7 +136,7 @@ function FloatingReadinessGraph() {
 }
 
 export default async function HomePage() {
-  const { settings, contracts, testimonials } = await getPublishedData();
+  const [{ settings, contracts, testimonials }, news] = await Promise.all([getPublishedData(), getPublishedNews()]);
   const procurementNodes = contracts.slice(0, 3).map((contract, index) => ({
     title: contract.name,
     body: contract.agency,
@@ -178,6 +180,7 @@ export default async function HomePage() {
         parallax: true,
       }}
     >
+      <NewsTicker items={news} />
       {/* HERO */}
       <section className="home-hero relative isolate min-h-screen overflow-hidden">
         <video

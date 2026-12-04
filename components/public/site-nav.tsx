@@ -17,6 +17,7 @@ const primaryNavItems = [
 const menuItems = [
   { href: "/services", label: "Services" },
   { href: "/podcasts-webinars", label: "Podcasts / Webinars" },
+  { href: "/news", label: "News" },
   { href: "/careers", label: "Careers" },
   { href: "/contact", label: "Contact" },
   { href: "/privacy", label: "Privacy Policy" },
@@ -44,6 +45,7 @@ export function SiteNav({ brand, capabilityStatementHref }: SiteNavProps) {
         menuButtonRef.current?.focus();
       }
     }}>
+      {pathname === "/news" && <a href="#news-main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:outline-2 focus:outline-cyan-700">Skip to main content</a>}
       {(pathname === "/sewp-vi" || pathname === "/sewp-ordering-guide") && <a href="#sewp-main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:outline-2 focus:outline-cyan-700">Skip to main content</a>}
       <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/60 to-transparent" />
       <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 lg:flex-nowrap sm:gap-6 sm:px-6 lg:px-10 xl:px-12 2xl:px-12">
