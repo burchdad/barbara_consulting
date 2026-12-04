@@ -17,7 +17,7 @@ export default async function PublicLayout({ children }: { children: React.React
   return (
     <div className="min-h-screen bg-[#050505] text-zinc-100">
       <SiteNav brand={brand} capabilityStatementHref={capabilityStatementHref} />
-      {children}
+      <div id="page-content" tabIndex={-1} className="scroll-mt-28">{children}</div>
       <SiteFooter />
     </div>
   );

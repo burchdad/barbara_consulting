@@ -1,3 +1,4 @@
+import { publicGmtsSettings, publicGmtsRows, publicGmtsLeadership, hasExcludedPublicContent } from "@/lib/public-gmts";
 import { normalizePublicContracts, normalizePublicContract } from "@/lib/public-contracts";
 import { normalizePublicPartnershipContact } from "@/lib/public-entity-claims";
 import { prisma } from "@/lib/prisma";
@@ -25,7 +26,7 @@ async function withPublicDataFallback<T>(query: () => Promise<T>, fallback: T): 
 export async function getGlobalSettings() {
   return withPublicDataFallback(async () => {
     await ensureContentBaseline();
-    return prisma.globalSetting.findFirst();
+    return publicGmtsSettings(await prisma.globalSetting.findFirst());
   }, null);
 }
 
@@ -45,14 +46,14 @@ export async function getPublishedData() {
       ]);
 
       return {
-        settings,
-        services,
-        partners,
-        contracts: normalizePublicContracts(contracts),
-        cases,
-        leadership,
-        testimonials,
-        jobs,
+        settings: publicGmtsSettings(settings),
+        services: publicGmtsRows(services),
+        partners: publicGmtsRows(partners),
+        contracts: normalizePublicContracts(publicGmtsRows(contracts)),
+        cases: publicGmtsRows(cases),
+        leadership: publicGmtsLeadership(leadership),
+        testimonials: publicGmtsRows(testimonials),
+        jobs: publicGmtsRows(jobs),
       };
     },
     {
@@ -89,7 +90,7 @@ export async function getPublicCareersPageData() {
         prisma.globalSetting.findFirst(),
       ]);
 
-      return { jobs, settings };
+      return { jobs: publicGmtsRows(jobs), settings: publicGmtsSettings(settings) };
     },
     { jobs: [], settings: null },
   );
@@ -107,7 +108,7 @@ export async function getPublicCaseStudiesPageData() {
         prisma.globalSetting.findFirst(),
       ]);
 
-      return { studies, settings };
+      return { studies: publicGmtsRows(studies), settings: publicGmtsSettings(settings) };
     },
     { studies: [], settings: null },
   );
@@ -122,7 +123,7 @@ export async function getPublicCaseStudyDetailData(slug: string) {
         prisma.globalSetting.findFirst(),
       ]);
 
-      return { study, settings };
+      return { study: study && !hasExcludedPublicContent(study) ? study : null, settings: publicGmtsSettings(settings) };
     },
     { study: null, settings: null },
   );
@@ -137,7 +138,7 @@ export async function getPublicContractsPageData() {
         prisma.globalSetting.findFirst(),
       ]);
 
-      return { contracts: normalizePublicContracts(contracts), procurementContracts: contracts.map(normalizePublicContract), settings };
+      return { contracts: normalizePublicContracts(publicGmtsRows(contracts)), procurementContracts: publicGmtsRows(contracts).map(normalizePublicContract), settings: publicGmtsSettings(settings) };
     },
     { contracts: [], procurementContracts: [], settings: null },
   );
@@ -154,7 +155,7 @@ export async function getPublicPartnershipsPageData() {
         prisma.partnershipContact.findMany({ where: { isPublished: true }, orderBy: [{ category: "asc" }, { displayOrder: "asc" }] }),
       ]);
 
-      return { partners, contacts: contacts.map(normalizePublicPartnershipContact) };
+      return { partners: publicGmtsRows(partners), contacts: publicGmtsRows(contacts).map(normalizePublicPartnershipContact) };
     },
     { partners: [], contacts: [] },
   );

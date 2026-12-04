@@ -199,11 +199,23 @@ model GlobalSetting {
   contactHeroImageUrl String?
   contractsHeroImageUrl String?
   privacyHeroImageUrl String?
-  capabilityStatementUrl String @default("/capabilities/joint-capability-statement.pdf")
+  capabilityStatementUrl String @default("/capabilities/gmts-capability-statement.pdf")
   homepageSceneType SceneType @default(grid)
   homepageSceneGlow SceneGlow @default(blue)
   homepageSceneParticles Boolean @default(true)
   homepageSceneParallax Boolean @default(true)
   createdAt      DateTime @default(now())
   updatedAt      DateTime @updatedAt
+}
+
+model NewsAnnouncement {
+  id           String   @id @default(cuid())
+  title        String   @db.VarChar(120)
+  summary      String   @db.VarChar(350)
+  displayOrder Int      @default(0)
+  isPublished  Boolean  @default(false)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([isPublished, displayOrder])
 }

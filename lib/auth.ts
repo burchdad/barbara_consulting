@@ -8,26 +8,10 @@ const SESSION_COOKIE = "bf_admin_session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
 const ENV_ADMIN_ID = "env-admin";
 
-function isPreviewDeployment() {
-  return process.env.VERCEL_ENV === "preview";
-}
-
 function getEnvAdminCredentials() {
   const email = process.env.ADMIN_EMAIL;
   const password = process.env.ADMIN_PASSWORD;
-
-  if (email && password) {
-    return { email, password };
-  }
-
-  if (isPreviewDeployment()) {
-    return {
-      email: email || "admin@company.com",
-      password: password || "ChangeMe123!",
-    };
-  }
-
-  return null;
+  return email && password ? { email, password } : null;
 }
 
 function isEnvAdminLogin(email: string, password: string) {
@@ -41,18 +25,15 @@ function isEnvAdminLogin(email: string, password: string) {
 }
 
 function getSecret() {
-  const secret = process.env.ADMIN_SESSION_SECRET || process.env.NEXTAUTH_SECRET || "dev-secret-change-me";
-  if (process.env.NODE_ENV === "production" && secret === "dev-secret-change-me") {
-    if (process.env.VERCEL_ENV === "preview") {
-      return "preview-only-admin-session-secret";
-    }
-    throw new Error("Missing ADMIN_SESSION_SECRET (or NEXTAUTH_SECRET fallback) in production.");
-  }
+  const secret = process.env.ADMIN_SESSION_SECRET || process.env.NEXTAUTH_SECRET;
+  if (!secret || secret.length < 32 || secret === "dev-secret-change-me" || secret === "preview-only-admin-session-secret") return null;
   return secret;
 }
 
 function sign(payload: string) {
-  return crypto.createHmac("sha256", getSecret()).update(payload).digest("hex");
+  const secret = getSecret();
+  if (!secret) throw new Error("Admin session signing is not configured.");
+  return crypto.createHmac("sha256", secret).update(payload).digest("hex");
 }
 
 function encodeSession(userId: string) {
@@ -63,11 +44,15 @@ function encodeSession(userId: string) {
 }
 
 function decodeSession(token: string): { userId: string; exp: number } | null {
-  const [userId, expRaw, signature] = token.split(".");
+  if (!getSecret()) return null;
+  const parts = token.split(".");
+  if (parts.length !== 3) return null;
+  const [userId, expRaw, signature] = parts;
   if (!userId || !expRaw || !signature) return null;
   const payload = `${userId}.${expRaw}`;
   const expectedSig = sign(payload);
-  if (expectedSig !== signature) return null;
+  if (!/^[a-f0-9]{64}$/.test(signature)) return null;
+  if (!crypto.timingSafeEqual(Buffer.from(expectedSig, "hex"), Buffer.from(signature, "hex"))) return null;
   const exp = Number(expRaw);
   if (!Number.isFinite(exp) || exp < Math.floor(Date.now() / 1000)) return null;
   return { userId, exp };
@@ -123,6 +108,7 @@ export async function requireAdmin() {
 }
 
 export async function loginAdmin(email: string, password: string) {
+  if (!getSecret()) return null;
   if (isEnvAdminLogin(email, password)) {
     await setAdminSession(ENV_ADMIN_ID);
     return {
