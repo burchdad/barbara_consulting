@@ -1,173 +1,47 @@
 "use client";
 
 import Link from "next/link";
-import { capabilityStatementNotice } from "@/lib/public-entity-claims";
+import { Logo } from "@/components/ui/Logo";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
-import { useRef, useState } from "react";
+import { Menu, X, FileText } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
 
-const primaryNavItems = [
-  { href: "/", label: "Home" },
-  { href: "/about", label: "About Us" },
-  { href: "/contracts", label: "Contract Vehicles" },
-  { href: "/partnerships", label: "Key Partnerships / Eco-Systems" },
+const links = [
+  { href: "/", label: "Home" }, { href: "/about", label: "About Us" },
+  { href: "/services", label: "What We Do" }, { href: "/contracts", label: "Contract Vehicles" },
+  { href: "/partnerships", label: "Partnerships" }, { href: "/news", label: "News" },
 ];
 
-const menuItems = [
-  { href: "/services", label: "Services" },
-  { href: "/podcasts-webinars", label: "Podcasts / Webinars" },
-  { href: "/careers", label: "Careers" },
-  { href: "/contact", label: "Contact" },
-  { href: "/privacy", label: "Privacy Policy" },
-];
-
-const sewpViHref = "/sewp-vi";
-const employeeTimesheetHref = "https://graymatterstechnology.tsheets.com";
-
-type SiteNavProps = {
-  brand: string;
-  capabilityStatementHref: string;
-};
-
-export function SiteNav({ brand, capabilityStatementHref }: SiteNavProps) {
+export function SiteNav({ brand, capabilityStatementHref }: { brand: string; capabilityStatementHref: string }) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
-  const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const brandLines = [brand];
-
+  const button = useRef<HTMLButtonElement>(null);
+  useEffect(() => { setOpen(false); }, [pathname]);
+  const skipHref = pathname === "/sewp-vi" || pathname === "/sewp-ordering-guide" ? "#sewp-main" : "#page-content";
   return (
-    <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl" onKeyDown={(event) => {
-      if (event.key === "Escape" && open) {
-        event.preventDefault();
-        setOpen(false);
-        menuButtonRef.current?.focus();
-      }
-    }}>
-      {(pathname === "/sewp-vi" || pathname === "/sewp-ordering-guide") && <a href="#sewp-main" className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:px-4 focus:py-3 focus:text-black focus:outline-2 focus:outline-cyan-700">Skip to main content</a>}
-      <div className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-red-400/60 to-transparent" />
-      <div className="flex w-full flex-wrap items-center justify-between gap-3 px-4 py-4 lg:flex-nowrap sm:gap-6 sm:px-6 lg:px-10 xl:px-12 2xl:px-12">
-        <Link href="/" className="w-full min-w-0 font-black uppercase tracking-[0.12em] text-white lg:w-auto lg:shrink-0">
-          <span className="sr-only">{brandLines.join(" / ")}</span>
-          <span
-            aria-hidden="true"
-            className="block text-center text-xs font-black uppercase leading-tight tracking-[0.12em] text-white sm:inline-block sm:text-lg lg:text-xl 2xl:text-2xl"
-          >
-            {brandLines.map((line, index) => (
-              <span key={line} className="block sm:whitespace-nowrap">
-                {line}
-              </span>
-            ))}
-          </span>
-        </Link>
-
-        <div className="ml-auto flex shrink-0 items-center gap-3">
-          <nav aria-label="Primary" className="hidden items-center gap-6 text-base font-semibold text-zinc-300 2xl:flex">
-            {primaryNavItems.map((item) => (
-              <Link
-                key={item.href}
-                href={item.href}
-                className="nav-link-premium whitespace-nowrap transition hover:text-red-400"
-              >
-                {item.label}
-              </Link>
-            ))}
-          </nav>
-
-          <Link
-            href={sewpViHref}
-            className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-white transition hover:border-cyan-200/50 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-5"
-          >
-            SEWP VI
-          </Link>
-
-          <a
-            href={capabilityStatementHref}
-            download
-            aria-label="GMTS capability statement PDF"
-            title={capabilityStatementNotice}
-            className="inline-flex min-h-10 items-center gap-2 whitespace-nowrap rounded-full border border-cyan-200/50 bg-cyan-200/10 px-4 py-2 text-sm font-black uppercase tracking-[0.12em] text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.12)] transition hover:border-cyan-200 hover:bg-cyan-200/20 hover:text-white sm:px-5"
-          >
-            <span className="hidden sm:inline">Capability PDF</span>
-            <span className="sm:hidden">PDF</span>
-          </a>
-
-          <button
-            ref={menuButtonRef}
-            type="button"
-            className="rounded-md border border-white/20 p-2 text-white transition hover:border-cyan-200/50 hover:text-cyan-100"
-            onClick={() => setOpen((v) => !v)}
-            aria-label="Toggle navigation menu"
-            aria-expanded={open}
-            aria-controls={open ? "site-navigation-menu" : undefined}
-          >
-            {open ? <X size={20} /> : <Menu size={20} />}
-          </button>
+    <header className="sticky top-0 z-50 border-b border-slate-200 bg-white text-slate-900 shadow-sm" onKeyDown={event => { if (event.key === "Escape" && open) { setOpen(false); button.current?.focus(); } }}>
+      <a href={skipHref} className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-4 focus:z-[60] focus:rounded focus:bg-white focus:p-3 focus:text-slate-900 focus:outline-2 focus:outline-teal-700">Skip to main content</a>
+      <div className="hidden border-b border-slate-200 bg-slate-50 text-xs text-slate-600 sm:block">
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-5 py-2 lg:px-8"><span>Bowie, Maryland · Federal technology services</span><div className="flex gap-5"><Link href="/sewp-vi" className="font-semibold text-teal-800 hover:underline">NASA SEWP VI</Link><Link href="/contact" className="hover:underline">Contact</Link><a href="https://graymatterstechnology.tsheets.com" className="hover:underline">Employee timesheets</a></div></div>
+      </div>
+      <div className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-5 py-3 lg:px-8">
+        <Link href="/" aria-label={brand + " home"} className="shrink-0"><Logo companyName={brand} className="w-32 sm:w-52" /></Link>
+        <nav aria-label="Primary" className="hidden items-center gap-5 xl:flex">
+          {links.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} className={"whitespace-nowrap text-sm font-semibold hover:text-teal-800 hover:underline " + (pathname === link.href ? "text-teal-800" : "text-slate-700")}>{link.label}</Link>)}
+        </nav>
+        <div className="flex items-center gap-2">
+          <a href={capabilityStatementHref} download aria-label="Download GMTS capability statement PDF" className="hidden items-center gap-2 rounded-lg border border-slate-300 px-3 py-2 text-sm font-semibold hover:border-teal-700 hover:text-teal-800 md:flex"><FileText size={16} /> Capability PDF</a>
+          <Link href="/contact" className="rounded-lg bg-teal-800 px-3 py-2.5 text-sm font-semibold text-white hover:bg-teal-900 sm:px-4">Contact</Link>
+          <button ref={button} type="button" aria-label={open ? "Close navigation" : "Open navigation"} aria-expanded={open} aria-controls="mobile-nav" className="flex min-h-10 min-w-10 items-center justify-center rounded-lg border border-slate-300 xl:hidden" onClick={() => setOpen(v => !v)}>{open ? <X size={21} /> : <Menu size={21} />}</button>
         </div>
       </div>
-      <AnimatePresence>
-        {open ? (
-          <motion.div
-            id="site-navigation-menu"
-            initial={{ opacity: 0, y: -8 }}
-            animate={{ opacity: 1, y: 0 }}
-            exit={{ opacity: 0, y: -8 }}
-            className="absolute right-4 top-[calc(100%+0.75rem)] w-[min(calc(100vw-2rem),24rem)] overflow-hidden rounded-lg border border-cyan-200/18 bg-[#05080b]/95 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:right-6 lg:right-8"
-          >
-            <nav aria-label="Additional" className="grid gap-4 p-4 text-right">
-              <div className="grid gap-1 2xl:hidden">
-                {primaryNavItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2 text-base font-semibold text-zinc-200 transition hover:bg-white/5 hover:text-red-400"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="grid gap-1">
-                {menuItems.map((item) => (
-                  <Link
-                    key={item.href}
-                    href={item.href}
-                    onClick={() => setOpen(false)}
-                    className="rounded-md px-3 py-2 text-base font-semibold text-zinc-200 transition hover:bg-white/5 hover:text-red-400"
-                  >
-                    {item.label}
-                  </Link>
-                ))}
-              </div>
-
-              <div className="mt-2 border-t border-white/10 pt-3">
-                <a
-                  href={employeeTimesheetHref}
-                  target="_blank"
-                  rel="noreferrer"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between gap-4 rounded-md border border-emerald-300/25 bg-emerald-300/[0.08] px-4 py-3 text-base font-black uppercase tracking-[0.14em] text-emerald-100 transition hover:border-emerald-200/60 hover:bg-emerald-300/[0.14] hover:text-white"
-                >
-                  <span className="text-xs text-emerald-300">Employee</span>
-                  Timesheet
-                </a>
-              </div>
-
-              <div className="mt-2 border-t border-cyan-200/15 bg-cyan-200/[0.045] p-3">
-                <Link
-                  href="/admin/login"
-                  onClick={() => setOpen(false)}
-                  className="flex items-center justify-between gap-4 rounded-md border border-cyan-200/20 bg-black/35 px-4 py-3 text-base font-black uppercase tracking-[0.14em] text-cyan-100 transition hover:border-cyan-200/50 hover:bg-cyan-200/10 hover:text-white"
-                >
-                  <span className="text-xs text-cyan-300">Admin</span>
-                  Login
-                </Link>
-              </div>
-            </nav>
-          </motion.div>
-        ) : null}
-      </AnimatePresence>
+      {open && <nav id="mobile-nav" aria-label="Mobile navigation" className="absolute inset-x-0 top-full max-h-[75vh] overflow-y-auto border-b border-slate-200 bg-white px-5 py-3 shadow-lg xl:hidden">
+        <div className="mx-auto grid max-w-7xl gap-1">
+          {links.map(link => <Link key={link.href} href={link.href} aria-current={pathname === link.href ? "page" : undefined} onClick={() => setOpen(false)} className="rounded-lg px-4 py-3 font-semibold text-slate-800 hover:bg-teal-50">{link.label}</Link>)}
+          <Link href="/sewp-vi" onClick={() => setOpen(false)} className="rounded-lg px-4 py-3 font-semibold text-slate-800 hover:bg-teal-50">NASA SEWP VI</Link>
+          <a href={capabilityStatementHref} download className="rounded-lg px-4 py-3 font-semibold text-slate-800 hover:bg-teal-50">Download capability PDF</a>
+        </div>
+      </nav>}
     </header>
   );
 }

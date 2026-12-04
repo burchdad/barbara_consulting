@@ -9,6 +9,7 @@ const staticRoutes = [
   "/sewp-vi",
   "/sewp-ordering-guide",
   "/partnerships",
+  "/news",
   "/case-studies",
   "/podcasts-webinars",
   "/careers",

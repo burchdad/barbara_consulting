@@ -42,6 +42,7 @@ global.prisma = {
 Object.assign(globalThis, { React });
 
 async function main() {
+  process.env.VERCEL_ENV = "preview";
   const Contracts = (await import("../app/(public)/contracts/page")).default;
   const Partnerships = (await import("../app/(public)/partnerships/page")).default;
   const Home = (await import("../app/(public)/page")).default;
@@ -49,7 +50,7 @@ async function main() {
   assert.equal((html.match(/GS-35F-290CA<\/dd>/g) ?? []).length, 1);
   assert.match(html, /47QRCA25DA249/);
   assert.doesNotMatch(html, /47QRCA23R0002|GSF290CA/);
-  assert.match(html, /GMTS reports subcontracting pathways through GSA MOBIS, MDA SHIELD MA-IDIQ, Navy SeaPort NxG, DHS EAGLE II and CATS/);
+  assert.match(html.replace(/<!-- -->/g, ""), /GMTS reports subcontracting pathways through GSA MOBIS, MDA SHIELD MA-IDIQ, Navy SeaPort NxG, DHS EAGLE II and CATS/);
   assert.match(html, /not prime awards or independently verified current access/);
   assert.doesNotMatch(html, excluded);
   assert.doesNotMatch(html, /SDVOSB/);
@@ -67,6 +68,15 @@ async function main() {
   const home = renderToStaticMarkup(await Home());
   assert.doesNotMatch(home, excluded);
   assert.match(home, /gmts-capability-statement.pdf/);
+  assert.match(home, /Latest news/);
+  assert.match(home, /GMTS Cybersecurity Academy/);
+  const News = (await import("../app/(public)/news/page")).default;
+  const news = renderToStaticMarkup(await News());
+  assert.match(news, /January 3, 2027/);
+  assert.match(news, /St\. Kitts and Nevis/);
+  assert.match(news, /CUMTO/);
+  assert.match(news, /SBTTAC/);
+  assert.doesNotMatch(news, excluded);
   assert.equal((home.match(/GSA Multiple Award Schedule \(MAS\)/g) ?? []).length, 1);
   assert.match(home, /GSA OASIS\+ 8\(a\)/);
   const About = (await import("../app/(public)/about/page")).default;

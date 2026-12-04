@@ -26,13 +26,14 @@ assert.equal(isSewpViContract({ name: "NASA SEWP V", contractNumber: "unrelated"
 assert.equal(isSewpViContract({ name: " SEWP VI ", contractNumber: "" }), true);
 const homepage = readFileSync("app/(public)/page.tsx", "utf8");
 assert.doesNotMatch(homepage, /84%|-32%/);
-assert.match(homepage, /Assess &amp; Plan/);
-assert.match(homepage, /Map &amp; Improve/);
+assert.match(homepage, /siteConfig.hero.headline/);
+assert.match(readFileSync("lib/config/site.ts", "utf8"), /Technology that serves the mission/);
+assert.match(homepage, /What we do/);
 console.log("Public contract and homepage content regression checks passed.");
 const siteData = readFileSync("lib/site-data.ts", "utf8");
 assert.equal((siteData.match(/contracts: normalizePublicContracts\(publicGmtsRows\(contracts\)\)/g) ?? []).length, 2);
 const contractsPage = readFileSync("app/(public)/contracts/page.tsx", "utf8");
-assert.match(contractsPage, /getPublicContractStatus\(contract\)/);
+assert.match(contractsPage, /getPublicContractStatus\(c\)/);
 assert.doesNotMatch(contractsPage, /\{getContractStatus\(contract\)\}/);
 
 const records = [

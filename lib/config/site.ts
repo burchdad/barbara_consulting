@@ -9,10 +9,10 @@ export const siteConfig = {
   tagline: "AI-Forward Federal Technology Delivery",
 
   hero: {
-    eyebrow: "AI Strategy, Federal IT, and Secure Modernization",
-    headline: "AI-forward technology delivery for complex mission teams.",
+    eyebrow: "Federal technology services",
+    headline: "Technology that serves the mission.",
     subtext:
-      "Gray Matters Technology Services helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
+      "Gray Matters Technology Services helps government agencies and public-sector partners modernize IT, strengthen cybersecurity, automate workflows and put AI to work responsibly.",
     trustBadge:
       "GMTS is listed by GSA as an SBA-certified WOSB and EDWOSB.",
     ctaPrimary: "Get in Touch",

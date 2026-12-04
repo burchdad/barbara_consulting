@@ -20,9 +20,9 @@ export function publicGmtsSettings<T extends { companyName: string; address: str
     phone: currentText(settings.phone, siteConfig.contact.phone),
     linkedInUrl: currentText(settings.linkedInUrl, siteConfig.social.linkedin),
     footerStatement: currentText(settings.footerStatement, siteConfig.footer.statement),
-    heroEyebrow: currentText(settings.heroEyebrow, siteConfig.hero.eyebrow),
-    heroHeadline: currentText(settings.heroHeadline, siteConfig.hero.headline),
-    heroSubheadline: currentText(settings.heroSubheadline, siteConfig.hero.subtext),
+    heroEyebrow: settings.heroEyebrow === "AI Strategy, Federal IT, and Secure Modernization" ? siteConfig.hero.eyebrow : currentText(settings.heroEyebrow, siteConfig.hero.eyebrow),
+    heroHeadline: settings.heroHeadline === "AI-forward technology delivery for complex mission teams." ? siteConfig.hero.headline : currentText(settings.heroHeadline, siteConfig.hero.headline),
+    heroSubheadline: settings.heroSubheadline === "Gray Matters Technology Services helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery." ? siteConfig.hero.subtext : currentText(settings.heroSubheadline, siteConfig.hero.subtext),
     heroTrustBadge: currentText(settings.heroTrustBadge, siteConfig.hero.trustBadge),
     capabilityStatementUrl: siteConfig.media.capabilityStatementUrl,
   };
