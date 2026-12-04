@@ -4,6 +4,7 @@ import { logoutAction } from "@/lib/actions";
 
 const links = [
   { href: "/admin", label: "Dashboard Overview", icon: Home },
+  { href: "/admin/news", label: "News & Announcements", icon: FileText },
   { href: "/admin/jobs", label: "Jobs / Careers", icon: BriefcaseBusiness },
   { href: "/admin/case-studies", label: "Case Studies", icon: BarChart3 },
   { href: "/admin/contracts", label: "Contracts", icon: FileText },
