@@ -30,7 +30,7 @@ const leaderRows = [
   { id: "gmts", name: "Barbara A. Gray", title: "President", shortBio: "GMTS", fullBio: "GMTS", photoUrl: "/leadership/barbara-gray.webp" },
   { id: "alexis", name: "Alexis Muse", title: "Director of Contracts", shortBio: "Contract operations", fullBio: "Supports GMTS and SageTech", photoUrl: "/leadership/alexis-muse.webp" },
 ];
-const excluded = /sage[\s_-]*tech|danielle[\s_-]+carr|d\.?carr@|DUNS|615433088|9711 Washingtonian|XZPZCQAY8WD9|8HTM5|Technology Servies|joint-capability-statement/i;
+const excluded = /sage[\s_-]*tech|DUNS|615433088|9711 Washingtonian|XZPZCQAY8WD9|8HTM5|Technology Servies|joint-capability-statement/i;
 const empty = { count: async () => 1, findMany: async () => [] };
 global.prisma = {
   $executeRawUnsafe: async () => 0,
@@ -69,6 +69,9 @@ async function main() {
   assert.doesNotMatch(home, excluded);
   assert.match(home, /gmts-capability-statement.pdf/);
   assert.match(home, /Latest news/);
+  assert.match(home, /Working with Gray Matters/);
+  assert.match(home, /Based in Bowie, Maryland/);
+  assert.match(home, /Department of Labor|Contract vehicles/);
   assert.match(home, /GMTS Cybersecurity Academy/);
   assert.match(home, /greyaivideo.mp4/);
   const News = (await import("../app/(public)/news/page")).default;
@@ -88,6 +91,9 @@ async function main() {
   const about = renderToStaticMarkup(await About());
   assert.match(about, /Barbara A\. Gray/);
   assert.match(about, /Alexis Muse/);
+  assert.match(about, /Danielle Carr/);
+  assert.match(about, /Chief Strategy Officer/);
+  assert.match(news, /Danielle Carr/);
   for (const page of [about, renderToStaticMarkup(await Contact()), renderToStaticMarkup(await Footer()), renderToStaticMarkup(await Podcasts()), renderToStaticMarkup(await Privacy())]) {
     assert.doesNotMatch(page, excluded);
   }
