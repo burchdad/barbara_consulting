@@ -11,7 +11,7 @@ export async function getPublishedNews(): Promise<PublicNews[]> {
   try {
     return await prisma.newsAnnouncement.findMany({
       where: { isPublished: true },
-      select: { id: true, title: true, summary: true, displayOrder: true },
+      select: { id: true, title: true, summary: true, displayOrder: true, photoUrl: true, videoUrl: true },
       orderBy: [{ displayOrder: "asc" }, { id: "asc" }],
       take: 50,
     });
