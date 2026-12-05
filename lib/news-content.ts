@@ -2,7 +2,7 @@ import { z } from "zod";
 
 export const announcementPreview = [
   { id: "gmts-news-academy-2027", title: "GMTS Cybersecurity Academy — coming January 3, 2027", summary: "GMTS announces the planned launch of its Cybersecurity Academy on January 3, 2027.", displayOrder: 10 },
-  { id: "gmts-news-st-kitts-nevis", title: "International trade mission to St. Kitts and Nevis", summary: "GMTS reports an international trade mission to St. Kitts and Nevis.", displayOrder: 20 },
+  { id: "gmts-news-st-kitts-nevis", title: "International trade mission to St. Kitts and Nevis", summary: "GMTS reports an international trade mission to St. Kitts and Nevis led by Chief Strategy Officer Danielle Carr.", displayOrder: 20 },
   { id: "gmts-news-cumto", title: "CUMTO and SBTTAC memorandum of understanding", summary: "GMTS reports that CUMTO signed an MOU with SBTTAC for transportation, logistics and IT support.", displayOrder: 30 },
 ] as const;
 
