@@ -9,7 +9,7 @@ import { deleteNewsAction, saveNewsAction } from "@/lib/news-actions";
 const messages: Record<string, string> = {
   saved: "Announcement saved.",
   deleted: "Announcement deleted.",
-  invalid: "Check the fields: title (1–120 characters), summary (1–350), and display order (0–9999).",
+  invalid: "Check headline, summary, display order (0–9999) and optional HTTPS media links.",
   failed: "The change could not be saved. Please check the news storage setup or contact support.",
   preview: "Hosted preview is read-only; no database changes were made.",
 };
@@ -22,6 +22,7 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
       <ModuleHeader title="News & Announcements" subtitle="Proposed homepage ticker content" />
       <AdminCard>
         <p className="text-sm text-zinc-300">Read-only review. Editing will be available after the dedicated news table is provisioned and the production release is approved. No changes to the live database can be made from this preview.</p>
+        <p className="mt-2 text-sm text-zinc-300">The upcoming news editor supports optional links to public photos and videos. This preview does not upload media or save announcements.</p>
         <ul className="mt-5 space-y-4">{announcementPreview.map((item) => <li key={item.id}><h2 className="font-bold text-white">{item.title}</h2><p className="text-sm text-zinc-300">{item.summary}</p></li>)}</ul>
       </AdminCard>
     </div>
@@ -38,9 +39,12 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
     {typeof status === "string" && Object.hasOwn(messages, status) ? <p role="status" className="rounded border border-white/20 p-4 text-sm">{messages[status]}</p> : null}
     <AdminCard>
       <AdminSectionHeader title="New announcement" description="Leave Published unchecked to save a draft. Lower display orders appear first. Confirm the accuracy of all statements before publishing." />
+      <p className="mt-2 text-sm text-zinc-300">Photo and video links are optional. Paste an approved, already-public HTTPS URL that visitors can open without signing in. These links do not upload files or embed external content. Leave a URL empty to remove it.</p>
       <form action={saveNewsAction} className="mt-4 grid gap-4">
         <AdminField label="Headline (120 characters max)" name="title" required />
         <AdminTextArea label="Summary (350 characters max)" name="summary" required rows={3} />
+        <AdminField label="Public photo link (optional)" name="photoUrl" type="url" />
+        <AdminField label="Public video link (optional)" name="videoUrl" type="url" />
         <AdminField label="Display order (0–9999)" name="displayOrder" type="number" defaultValue={0} required />
         <AdminCheckbox label="Published" name="isPublished" />
         <AdminActionRow><AdminSubmitButton>Save Announcement</AdminSubmitButton></AdminActionRow>
@@ -52,6 +56,8 @@ export default async function AdminNewsPage({ searchParams }: { searchParams: Pr
         <input type="hidden" name="id" value={item.id} />
         <AdminField label="Headline (120 characters max)" name="title" defaultValue={item.title} required />
         <AdminTextArea label="Summary (350 characters max)" name="summary" defaultValue={item.summary} required rows={3} />
+        <AdminField label="Public photo link (optional)" name="photoUrl" type="url" defaultValue={item.photoUrl} />
+        <AdminField label="Public video link (optional)" name="videoUrl" type="url" defaultValue={item.videoUrl} />
         <AdminField label="Display order (0–9999)" name="displayOrder" type="number" defaultValue={item.displayOrder} required />
         <AdminCheckbox label="Published" name="isPublished" defaultChecked={item.isPublished} />
         <AdminActionRow><AdminSubmitButton>Update Announcement</AdminSubmitButton></AdminActionRow>
