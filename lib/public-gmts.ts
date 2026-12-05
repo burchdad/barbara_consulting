@@ -1,6 +1,6 @@
 import { siteConfig } from "./config/site";
 
-const excluded = /sage[\s_-]*tech|sagetechllc\.com|danielle[\s_-]+carr|d\.?carr@|XZPZCQAY8WD9|8HTM5|9711\s+Washingtonian|615433088|\bDUNS\b/i;
+const excluded = /sage[\s_-]*tech|sagetechllc\.com|XZPZCQAY8WD9|8HTM5|9711\s+Washingtonian|615433088|\bDUNS\b/i;
 
 export function hasExcludedPublicContent(value: unknown): boolean {
   return excluded.test(typeof value === "string" ? value : JSON.stringify(value) ?? "");
@@ -32,8 +32,13 @@ export function publicGmtsRows<T>(rows: T[]): T[] {
   return rows.filter(row => !hasExcludedPublicContent(row));
 }
 
-export function publicGmtsLeadership<T extends { name: string; fullBio: string | null; shortBio: string | null }>(rows: T[]): T[] {
+export function publicGmtsLeadership<T extends { name: string; title: string; photoUrl: string | null; fullBio: string | null; shortBio: string | null }>(rows: T[]): T[] {
   return publicGmtsRows(rows.map(row => {
+    // Barbara confirmed Danielle's GMTS strategy role in the December 4 news brief.
+    // Replace legacy partner affiliation; preserve existing publication status.
+    if (row.name.trim().toLowerCase() === "danielle carr" && (hasExcludedPublicContent(row) || row.title === "CEO / Chief Strategy Officer")) {
+      return { ...row, title: "Chief Strategy Officer", shortBio: "Chief Strategy Officer for Gray Matters Technology Services.", fullBio: "Danielle Carr serves as Chief Strategy Officer for Gray Matters Technology Services.", photoUrl: "/leadership/danielle-carr.svg" };
+    }
     // Preserve Alexis Muse's confirmed GMTS contact/role; do not relabel any
     // other partner leadership as GMTS.
     if (row.name.trim().toLowerCase() === "alexis muse" && hasExcludedPublicContent(row.fullBio)) {
