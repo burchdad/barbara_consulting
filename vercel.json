@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/check-db-mapping.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --no-audit --no-fund"
+}
