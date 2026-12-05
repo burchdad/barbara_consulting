@@ -238,6 +238,22 @@ export default async function HomePage() {
         </Section>
       </section>
 
+      <Section className="relative py-12 lg:py-16">
+        <div className="mx-auto max-w-6xl rounded-xl border border-cyan-200/20 bg-slate-950/80 p-6 sm:p-9">
+          <h2 className="text-2xl font-bold text-white">Working with Gray Matters</h2>
+          <p className="mt-3 max-w-3xl leading-7 text-slate-200">
+            Based in Bowie, Maryland, GMTS supports federal agencies and teaming partners with IT modernization,
+            cybersecurity readiness, data and AI solutions, workflow automation and program delivery.
+            Contact our team to discuss delivery locations and procurement requirements.
+          </p>
+          <nav aria-label="Find business information" className="mt-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+            {[["Services", "/services"], ["Contract vehicles", "/contracts"], ["Leadership", "/about"], ["Partnerships", "/partnerships"]].map(([label, href]) => (
+              <Link key={href} href={href} className="rounded-md border border-cyan-200/25 px-4 py-3 font-semibold text-cyan-100 hover:bg-cyan-200/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-200">{label}</Link>
+            ))}
+          </nav>
+        </div>
+      </Section>
+
       {/* POSITIONING / ABOUT PREVIEW */}
       <Section className="home-about-transition relative overflow-visible py-24 lg:py-32">
         <div aria-hidden className="about-angle-field">
