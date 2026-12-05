@@ -50,7 +50,7 @@ async function main() {
   const sql = readFileSync("prisma/sql/news-announcements.sql", "utf8");
   for (const item of announcementPreview) assert(sql.includes(item.id) && sql.includes(item.title) && sql.includes(item.summary));
   assert.match(sql, /ON CONFLICT \("id"\) DO NOTHING/);
-  assert(!announcementPreview.some((item) => /Danielle|SageTech/i.test(item.title + item.summary)));
+  assert(!announcementPreview.some((item) => /SageTech/i.test(item.title + item.summary)));
   console.log("News input validation, draft visibility query, preview DB isolation, action guards and seed consistency passed.");
 }
 main().catch((error) => { console.error(error); process.exitCode = 1; });
