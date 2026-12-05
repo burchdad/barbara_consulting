@@ -3,6 +3,8 @@ import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import bcrypt from "bcryptjs";
 import { prisma } from "@/lib/prisma";
+import { emailIdentity } from "@/lib/admin-email-code";
+import { getApprovedOtpEmails, isAdminOtpEnabled, isAdminOtpOnly } from "@/lib/admin-email-code-server";
 
 const SESSION_COOKIE = "bf_admin_session";
 const SESSION_MAX_AGE = 60 * 60 * 24 * 7;
@@ -24,7 +26,7 @@ function isEnvAdminLogin(email: string, password: string) {
   );
 }
 
-function getSecret() {
+export function getSecret() {
   const secret = process.env.ADMIN_SESSION_SECRET || process.env.NEXTAUTH_SECRET;
   if (!secret || secret.length < 32 || secret === "dev-secret-change-me" || secret === "preview-only-admin-session-secret") return null;
   return secret;
@@ -36,8 +38,8 @@ function sign(payload: string) {
   return crypto.createHmac("sha256", secret).update(payload).digest("hex");
 }
 
-function encodeSession(userId: string) {
-  const exp = Math.floor(Date.now() / 1000) + SESSION_MAX_AGE;
+function encodeSession(userId: string, maxAge: number) {
+  const exp = Math.floor(Date.now() / 1000) + maxAge;
   const payload = `${userId}.${exp}`;
   const signature = sign(payload);
   return `${payload}.${signature}`;
@@ -59,12 +61,13 @@ function decodeSession(token: string): { userId: string; exp: number } | null {
 }
 
 export async function setAdminSession(userId: string) {
+  const maxAge = userId.startsWith("otp-") ? 60 * 60 * 12 : SESSION_MAX_AGE;
   const cookieStore = await cookies();
-  cookieStore.set(SESSION_COOKIE, encodeSession(userId), {
+  cookieStore.set(SESSION_COOKIE, encodeSession(userId, maxAge), {
     httpOnly: true,
     secure: process.env.NODE_ENV === "production",
     sameSite: "lax",
-    maxAge: SESSION_MAX_AGE,
+    maxAge,
     path: "/",
   });
 }
@@ -81,6 +84,13 @@ export async function getAdminUser() {
 
   const parsed = decodeSession(token);
   if (!parsed) return null;
+
+  if (parsed.userId.startsWith("otp-")) {
+    if (!isAdminOtpEnabled()) return null;
+    const email = getApprovedOtpEmails().find(value => emailIdentity(value) === parsed.userId);
+    return email ? { id: parsed.userId, email, name: email } : null;
+  }
+  if (isAdminOtpOnly()) return null;
 
   if (parsed.userId === ENV_ADMIN_ID) {
     const envCredentials = getEnvAdminCredentials();
@@ -109,6 +119,7 @@ export async function requireAdmin() {
 
 export async function loginAdmin(email: string, password: string) {
   if (!getSecret()) return null;
+  if (isAdminOtpOnly()) return null;
   if (isEnvAdminLogin(email, password)) {
     await setAdminSession(ENV_ADMIN_ID);
     return {
