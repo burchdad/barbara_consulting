@@ -93,16 +93,16 @@ function AboutSignalGraph() {
 
       <div className="absolute left-7 top-7 border border-white/15 bg-black/60 p-5 shadow-2xl backdrop-blur">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
-          Adoption Risk
+          Approach
         </p>
-        <p className="mt-2 text-4xl font-black text-white">Low</p>
+        <p className="mt-2 text-4xl font-black text-white">Responsible AI</p>
       </div>
 
       <div className="absolute bottom-7 right-7 border border-white/15 bg-black/60 p-5 shadow-2xl backdrop-blur">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
-          Clarity Index
+          Delivery Focus
         </p>
-        <p className="mt-2 text-4xl font-black text-white">92%</p>
+        <p className="mt-2 text-4xl font-black text-white">Mission needs</p>
       </div>
     </div>
   );
