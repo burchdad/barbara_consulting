@@ -212,6 +212,8 @@ model NewsAnnouncement {
   id           String   @id @default(cuid())
   title        String   @db.VarChar(120)
   summary      String   @db.VarChar(350)
+  photoUrl     String?  @db.VarChar(2048)
+  videoUrl     String?  @db.VarChar(2048)
   displayOrder Int      @default(0)
   isPublished  Boolean  @default(false)
   createdAt    DateTime @default(now())

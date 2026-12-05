@@ -6,8 +6,28 @@ export const announcementPreview = [
   { id: "gmts-news-cumto", title: "CUMTO and SBTTAC memorandum of understanding", summary: "GMTS reports that CUMTO signed an MOU with SBTTAC for transportation, logistics and IT support.", displayOrder: 30 },
 ] as const;
 
-export type PublicNews = { id: string; title: string; summary: string; displayOrder: number };
+export type PublicNews = { id: string; title: string; summary: string; displayOrder: number; photoUrl?: string | null; videoUrl?: string | null };
 
+// Accept an explicitly public, approved HTTPS media link. Do not fetch, proxy, or embed it.
+export function publicMediaUrl(value: unknown): string | null {
+  if (typeof value !== "string") return null;
+  const trimmed = value.trim();
+  if (!/^https:\/\//i.test(trimmed) || trimmed.length > 2048) return null;
+  try {
+    const url = new URL(trimmed);
+    return url.protocol === "https:" && url.hostname && !url.username && !url.password && url.href.length <= 2048
+      ? url.href : null;
+  } catch {
+    return null;
+  }
+}
+
+const mediaUrl = z.preprocess(
+  value => value === null || (typeof value === "string" && !value.trim()) ? null : value,
+  z.string().trim().max(2048).refine(value => publicMediaUrl(value) !== null,
+    "Use a public HTTPS link without sign-in credentials.")
+    .transform(value => publicMediaUrl(value)!).nullable(),
+);
 const content = z.string().trim().min(1);
 const newsSchema = z.object({
   id: z.string().trim().min(1).max(100).optional(),
@@ -15,6 +35,8 @@ const newsSchema = z.object({
   summary: content.max(350),
   displayOrder: z.number().int().min(0).max(9999),
   isPublished: z.boolean(),
+  photoUrl: mediaUrl,
+  videoUrl: mediaUrl,
 });
 
 export function parseNewsForm(form: FormData) {
@@ -26,6 +48,8 @@ export function parseNewsForm(form: FormData) {
     summary: form.get("summary"),
     displayOrder: typeof displayOrder === "string" && /^\d{1,4}$/.test(displayOrder) ? Number(displayOrder) : NaN,
     isPublished: form.get("isPublished") === "on",
+    photoUrl: form.get("photoUrl"),
+    videoUrl: form.get("videoUrl"),
   });
 }
 

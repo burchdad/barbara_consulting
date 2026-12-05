@@ -11,6 +11,9 @@ CREATE TABLE IF NOT EXISTS "NewsAnnouncement" (
   "createdAt" TIMESTAMP(3) NOT NULL DEFAULT CURRENT_TIMESTAMP,
   "updatedAt" TIMESTAMP(3) NOT NULL
 );
+-- Nullable media fields for both newly created and existing announcement tables.
+ALTER TABLE "NewsAnnouncement" ADD COLUMN IF NOT EXISTS "photoUrl" VARCHAR(2048);
+ALTER TABLE "NewsAnnouncement" ADD COLUMN IF NOT EXISTS "videoUrl" VARCHAR(2048);
 CREATE INDEX IF NOT EXISTS "NewsAnnouncement_isPublished_displayOrder_idx" ON "NewsAnnouncement" ("isPublished", "displayOrder");
 INSERT INTO "NewsAnnouncement" ("id","title","summary","displayOrder","isPublished","updatedAt") VALUES
   ('gmts-news-academy-2027','GMTS Cybersecurity Academy — coming January 3, 2027','GMTS announces the planned launch of its Cybersecurity Academy on January 3, 2027.',10,false,CURRENT_TIMESTAMP),
