@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Megaphone } from "lucide-react";
 import { getPublishedNews } from "@/lib/news";
+import { publicMediaUrl } from "@/lib/news-content";
 
 export const metadata: Metadata = {
   title: "News and Announcements",
@@ -27,6 +28,10 @@ export default async function NewsPage() {
             <Megaphone size={22} className="text-cyan-200" aria-hidden="true" />
             <h2 className="mt-4 break-words text-2xl font-bold tracking-normal text-white">{item.title}</h2>
             <p className="mt-3 whitespace-pre-line break-words text-base leading-7 text-slate-200">{item.summary}</p>
+            <div className="mt-3 flex flex-wrap gap-4">
+              {publicMediaUrl(item.photoUrl) && <a href={publicMediaUrl(item.photoUrl)!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 underline underline-offset-4" aria-label={"View photo for " + item.title + " (opens in new tab)"}>View photo <ArrowRight size={16} aria-hidden="true" /></a>}
+              {publicMediaUrl(item.videoUrl) && <a href={publicMediaUrl(item.videoUrl)!} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold text-cyan-200 underline underline-offset-4" aria-label={"Watch video for " + item.title + " (opens in new tab)"}>Watch video <ArrowRight size={16} aria-hidden="true" /></a>}
+            </div>
           </article>
         )) : <p className="rounded-xl border border-cyan-200/15 p-6 text-slate-300">No announcements are currently published.</p>}
         <Link href="/contact" className="inline-flex min-h-11 items-center gap-2 font-semibold text-cyan-200 underline underline-offset-4">Contact GMTS about an announcement. <ArrowRight size={16} aria-hidden="true" /></Link>
