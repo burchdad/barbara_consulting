@@ -64,7 +64,9 @@ const pastClients = [
   "Family & Youth Services Bureau",
   "USDA Farm Service Agency",
   "Defense Intelligence Agency",
-  "IRS",
+  "Internal Revenue Service (IRS)",
+  "U.S. Department of Labor — ETA and OCIO",
+  "U.S. Department of Homeland Security — Customs and Border Protection (CBP)",
   "Department of the Navy",
 ];
 
