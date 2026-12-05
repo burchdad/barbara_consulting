@@ -1,0 +1,6 @@
+{
+  "framework": null,
+  "buildCommand": "node scripts/copy-isolated-gmts.mjs",
+  "outputDirectory": "dist",
+  "installCommand": "npm ci --no-audit --no-fund"
+}
