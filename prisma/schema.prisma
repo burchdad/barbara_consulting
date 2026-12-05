@@ -221,3 +221,15 @@ model NewsAnnouncement {
 
   @@index([isPublished, displayOrder])
 }
+
+model AdminEmailCode {
+  key               String   @id
+  digest            String
+  nonce             String
+  expiresAt         DateTime
+  nextRequestAt     DateTime
+  windowStart       DateTime
+  requestCount      Int
+  remainingAttempts Int
+  version           String
+}
