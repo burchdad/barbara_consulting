@@ -30,7 +30,7 @@ assert.match(homepage, /Assess &amp; Plan/);
 assert.match(homepage, /Map &amp; Improve/);
 console.log("Public contract and homepage content regression checks passed.");
 const siteData = readFileSync("lib/site-data.ts", "utf8");
-assert.equal((siteData.match(/contracts: normalizePublicContracts\(contracts\)/g) ?? []).length, 2);
+assert.equal((siteData.match(/contracts: normalizePublicContracts\(publicGmtsRows\(contracts\)\)/g) ?? []).length, 2);
 const contractsPage = readFileSync("app/(public)/contracts/page.tsx", "utf8");
 assert.match(contractsPage, /getPublicContractStatus\(contract\)/);
 assert.doesNotMatch(contractsPage, /\{getContractStatus\(contract\)\}/);

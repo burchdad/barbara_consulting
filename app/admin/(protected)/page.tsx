@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { AdminActionRow, AdminAssetUploadField, AdminCard, AdminField, AdminSectionHeader, AdminStatCard, AdminSubmitButton, AdminStatusBadge, AdminTextArea } from "@/components/admin/admin-form";
 import { ModuleHeader } from "@/components/admin/module-header";
 import { updateDashboardOverviewAction } from "@/lib/actions";
@@ -22,6 +23,15 @@ export default async function AdminDashboardPage() {
   return (
     <div className="space-y-6">
       <ModuleHeader title="Dashboard Overview" subtitle="Operational snapshot and quick action context." />
+
+      <AdminCard>
+        <AdminSectionHeader title="Publish and update your website" description="Choose the content you want to change. Preview or save a draft where available before publishing." />
+        <nav aria-label="Common website updates" className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+          {[["News & announcements", "/admin/news"], ["Leadership photos & bios", "/admin/leadership"], ["Services", "/admin/services"], ["Contracts", "/admin/contracts"], ["Partnerships", "/admin/partners"], ["Case studies", "/admin/case-studies"]].map(([label, href]) => (
+            <Link key={href} href={href} className="rounded-lg border border-white/20 p-4 font-semibold text-white hover:bg-white/10 focus-visible:outline focus-visible:outline-2 focus-visible:outline-cyan-300">{label}</Link>
+          ))}
+        </nav>
+      </AdminCard>
 
       <div className="grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
         <AdminStatCard label="Active Jobs" value={jobs} />

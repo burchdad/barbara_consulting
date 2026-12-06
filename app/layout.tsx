@@ -34,7 +34,6 @@ export const metadata: Metadata = {
     "public sector technology",
     "government contracting",
     "Gray Matters Technology Services",
-    "SageTech Solutions",
   ],
   openGraph: {
     type: "website",

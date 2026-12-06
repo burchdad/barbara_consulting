@@ -21,7 +21,7 @@ import { getPublishedData } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Gray Matters Technology Services - Sage Tech Solutions, an AI-forward federal technology partner focused on responsible adoption, secure modernization, and mission delivery.",
+    "Learn about Gray Matters Technology Services, an AI-forward federal technology partner focused on responsible adoption, secure modernization, and mission delivery.",
   alternates: {
     canonical: "/about",
   },
@@ -93,16 +93,16 @@ function AboutSignalGraph() {
 
       <div className="absolute left-7 top-7 border border-white/15 bg-black/60 p-5 shadow-2xl backdrop-blur">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
-          Adoption Risk
+          Approach
         </p>
-        <p className="mt-2 text-4xl font-black text-white">Low</p>
+        <p className="mt-2 text-4xl font-black text-white">Responsible AI</p>
       </div>
 
       <div className="absolute bottom-7 right-7 border border-white/15 bg-black/60 p-5 shadow-2xl backdrop-blur">
         <p className="text-xs font-black uppercase tracking-[0.18em] text-slate-400">
-          Clarity Index
+          Delivery Focus
         </p>
-        <p className="mt-2 text-4xl font-black text-white">92%</p>
+        <p className="mt-2 text-4xl font-black text-white">Mission needs</p>
       </div>
     </div>
   );
@@ -155,7 +155,7 @@ export default async function AboutPage() {
                 </h1>
 
                 <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-200 sm:text-xl">
-                  Gray Matters Technology Services - Sage Tech Solutions helps
+                  Gray Matters Technology Services helps
                   leaders turn emerging technology, secure systems, and federal
                   delivery experience into responsible operating capability
                   without losing sight of people, process, or risk.

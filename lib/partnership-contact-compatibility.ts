@@ -213,7 +213,7 @@ const contentSchemaStatements = [
       "contactHeroImageUrl" TEXT,
       "contractsHeroImageUrl" TEXT,
       "privacyHeroImageUrl" TEXT,
-      "capabilityStatementUrl" TEXT NOT NULL DEFAULT '/capabilities/joint-capability-statement.pdf',
+      "capabilityStatementUrl" TEXT NOT NULL DEFAULT '/capabilities/gmts-capability-statement.pdf',
       "homepageSceneType" "SceneType" NOT NULL DEFAULT 'grid',
       "homepageSceneGlow" "SceneGlow" NOT NULL DEFAULT 'blue',
       "homepageSceneParticles" BOOLEAN NOT NULL DEFAULT true,
@@ -225,7 +225,7 @@ const contentSchemaStatements = [
   `,
   `
     ALTER TABLE "GlobalSetting"
-    ADD COLUMN IF NOT EXISTS "capabilityStatementUrl" TEXT NOT NULL DEFAULT '/capabilities/joint-capability-statement.pdf'
+    ADD COLUMN IF NOT EXISTS "capabilityStatementUrl" TEXT NOT NULL DEFAULT '/capabilities/gmts-capability-statement.pdf'
   `,
   `
     ALTER TABLE "GlobalSetting"
