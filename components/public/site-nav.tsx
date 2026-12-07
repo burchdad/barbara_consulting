@@ -97,13 +97,14 @@ export function SiteNav({ brand, capabilityStatementHref }: SiteNavProps) {
           <button
             ref={menuButtonRef}
             type="button"
-            className="rounded-md border border-white/20 p-2 text-white transition hover:border-cyan-200/50 hover:text-cyan-100"
+            className="inline-flex min-h-10 items-center gap-2 rounded-md border border-white/20 px-3 py-2 text-white transition hover:border-cyan-200/50 hover:text-cyan-100"
             onClick={() => setOpen((v) => !v)}
             aria-label="Toggle navigation menu"
             aria-expanded={open}
             aria-controls={open ? "site-navigation-menu" : undefined}
           >
-            {open ? <X size={20} /> : <Menu size={20} />}
+            {open ? <X size={20} aria-hidden="true" /> : <Menu size={20} aria-hidden="true" />}
+            <span className="text-sm font-semibold">Menu</span>
           </button>
         </div>
       </div>
@@ -117,7 +118,7 @@ export function SiteNav({ brand, capabilityStatementHref }: SiteNavProps) {
             className="absolute right-4 top-[calc(100%+0.75rem)] w-[min(calc(100vw-2rem),24rem)] overflow-hidden rounded-lg border border-cyan-200/18 bg-[#05080b]/95 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:right-6 lg:right-8"
           >
             <nav aria-label="Additional" className="grid gap-4 p-4 text-right">
-              <div className="grid gap-1 2xl:hidden">
+              <div className="grid gap-1">
                 {primaryNavItems.map((item) => (
                   <Link
                     key={item.href}

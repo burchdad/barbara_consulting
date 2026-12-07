@@ -268,7 +268,7 @@ export default async function AboutPage() {
                         alt={`${leader.name} headshot`}
                         fill
                         sizes="80px"
-                        className="object-cover"
+                        className={/^(bill pratt|alexis muse)$/i.test(leader.name.trim()) ? "object-cover object-top" : "object-cover"}
                       />
                     </div>
                   ) : (
