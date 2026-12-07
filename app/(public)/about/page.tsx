@@ -257,7 +257,7 @@ export default async function AboutPage() {
                     </h3>
 
                     <p className="mt-2 text-sm font-semibold uppercase tracking-[0.18em] text-cyan-100/70">
-                      {leader.title}
+                      {leader.name.trim().toLowerCase() === "bill pratt" ? "Chief Technology Officer" : leader.title}
                     </p>
                   </div>
 
@@ -268,7 +268,7 @@ export default async function AboutPage() {
                         alt={`${leader.name} headshot`}
                         fill
                         sizes="80px"
-                        className="object-cover"
+                        className={["bill pratt", "alexis muse"].includes(leader.name.trim().toLowerCase()) ? "object-cover object-top" : "object-cover"}
                       />
                     </div>
                   ) : (

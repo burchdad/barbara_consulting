@@ -89,12 +89,12 @@ export function CareersClient({ jobs }: CareersClientProps) {
                 {job.description}
               </p>
               <a
-                href={job.applyUrl || "#"}
-                target="_blank"
+                href={job.applyUrl && /^https:\/\//i.test(job.applyUrl) && !/example\.com/i.test(job.applyUrl) ? job.applyUrl : "/contact"}
+                target={job.applyUrl && /^https:\/\//i.test(job.applyUrl) && !/example\.com/i.test(job.applyUrl) ? "_blank" : undefined}
                 rel="noreferrer"
                 className="premium-button mt-6 inline-flex bg-white px-5 py-3 text-xs font-black uppercase tracking-[0.16em] text-slate-950 transition hover:bg-cyan-200"
               >
-                Apply Now
+                {job.applyUrl && /^https:\/\//i.test(job.applyUrl) && !/example\.com/i.test(job.applyUrl) ? "Apply Now" : "Contact us about this role"}
               </a>
             </article>
           ))}

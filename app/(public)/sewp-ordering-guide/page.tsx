@@ -52,7 +52,7 @@ export default function OrderingGuidePage() {
         <div className={styles.secondPage}>
             <section>
               <h2>Fair Opportunity</h2>
-              <p>FAR 16.505(b)(1) requires a fair opportunity for each awardee to be considered for orders exceeding the applicable micro-purchase threshold under multiple-award contracts, subject to the exceptions specified in that provision. The FAR states that the method to obtain fair opportunity is at the discretion of the Contracting Officer (CO) and that the CO must document the rationale for placement and price of each order. Using the SEWP online Quote Request Tool is the recommended method to assist in this activity and to augment the required decision documentation. The SEWP Quote Request Tool (QRT) will automatically include the Contract Holders within a selected Group or based on a suggested source.</p>
+              <p>To request a quote for services, please contact our SEWP VI team.</p>
             </section>
           <section aria-labelledby="quotes-support">
             <h2 id="quotes-support">Quotes, Support, and Order Issues</h2>

@@ -270,15 +270,11 @@ export default async function ServicesPage() {
                 </p>
 
                 <h1 className="max-w-6xl text-5xl font-black uppercase leading-[0.92] text-white sm:text-6xl lg:text-[4.9rem]">
-                  AI strategy, federal IT modernization, and secure mission delivery.
+                  Federal technology, grants management and mission support.
                 </h1>
 
                 <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-200 sm:text-xl">
-                  Gray Matters Technology Services - Sage Tech Solutions helps
-                  organizations assess AI readiness, modernize applications,
-                  automate workflows, strengthen cybersecurity and ATO
-                  readiness, operate cloud-enabled systems, and improve mission
-                  performance.
+                  Gray Matters Technology Services provides secure software development, data analysis, cybersecurity, AI risk management and training, workforce development, grants management, peer monitoring and logistics.
                 </p>
 
                 <div className="mt-10 flex flex-wrap gap-4">
@@ -314,7 +310,7 @@ export default async function ServicesPage() {
                     Capability Stack
                   </p>
                   <p className="mt-3 text-2xl font-black uppercase leading-tight text-white">
-                    AI readiness connected to secure delivery.
+                    Technical expertise and mission support.
                   </p>
                 </div>
 

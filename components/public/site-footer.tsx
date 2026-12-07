@@ -1,4 +1,3 @@
-import { capabilityStatementNotice } from "@/lib/public-entity-claims";
 import Link from "next/link";
 import { Logo } from "@/components/ui/Logo";
 import { Globe, Mail, MapPin, Phone } from "lucide-react";
@@ -23,7 +22,7 @@ export async function SiteFooter() {
   const address = settings?.address || siteConfig.contact.address;
   const linkedInUrl = settings?.linkedInUrl || siteConfig.social.linkedin;
   const capabilityStatementHref =
-    settings?.capabilityStatementUrl || siteConfig.media.capabilityStatementUrl;
+    siteConfig.media.capabilityStatementUrl;
 
   return (
     <footer className="relative border-t border-cyan-200/20 bg-[#020617]">
@@ -80,7 +79,7 @@ export async function SiteFooter() {
             <Link href="/services" className="hover:text-cyan-200">Services</Link>
             <Link href="/contracts" className="hover:text-cyan-200">Contract Vehicles</Link>
             <a href={capabilityStatementHref} download className="hover:text-cyan-200">Capabilities Statement</a>
-            <p className="text-xs leading-5 text-slate-400">{capabilityStatementNotice}</p>
+            
             <Link href="/privacy" className="hover:text-cyan-200">Privacy</Link>
             <Link href="/admin/login" className="hover:text-cyan-200">Login</Link>
           </nav>
@@ -104,7 +103,7 @@ export async function SiteFooter() {
 
       <div aria-hidden="true" className="relative overflow-hidden border-t border-white/10">
         <p className="mx-auto max-w-7xl px-4 py-2 text-[72px] font-black uppercase tracking-[0.16em] text-white/8 sm:text-[96px] lg:px-8 lg:text-[124px]">
-          AI STRATEGY
+          MISSION SUPPORT
         </p>
       </div>
     </footer>

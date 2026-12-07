@@ -74,11 +74,11 @@ export default function PodcastsWebinarsPage() {
                   Request a Topic
                 </Link>
                 <a
-                  href="/capabilities/joint-capability-statement.pdf"
+                  href="/capabilities/gmts-capability-statement.pdf"
                   download
                   className="premium-button rounded-full border border-white/35 bg-white/5 px-8 py-4 text-sm font-black uppercase tracking-[0.18em] text-white backdrop-blur transition hover:border-cyan-200 hover:text-cyan-100"
                 >
-                  Joint Capability Statement (under review)
+                  Capability Statement (under review)
                 </a>
               </div>
               <p className="mt-4 text-sm leading-6 text-slate-300">{capabilityStatementNotice} <Link href="/contracts" className="text-cyan-200 underline">Contract information</Link>.</p>

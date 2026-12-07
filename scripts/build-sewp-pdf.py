@@ -145,15 +145,6 @@ link('help@sewp.nasa.gov', 'mailto:help@sewp.nasa.gov')
 link('Customer Help Desk: (301) 286-1478', 'tel:+13012861478')
 link('NASA SEWP home page', 'https://www.sewp.nasa.gov/')
 
-story.append(PageBreak())
-para('A.1.13 Fair opportunity and requests for quotes', 'H2')
-for item_index, item in enumerate(DATA['fairOpportunity']):
-    if isinstance(item['text'], list):
-        for index, text in enumerate(item['text'], 1):
-            story.append(TaggedListItem(index, text, item_index))
-    else:
-        para(item['text'])
-
 raw = TMP / 'sewp-vi-untagged.pdf'
 SimpleDocTemplate(str(raw), pagesize=(612, 792), leftMargin=42, rightMargin=42,
                   topMargin=48, bottomMargin=45).build(story, onFirstPage=footer, onLaterPages=footer)

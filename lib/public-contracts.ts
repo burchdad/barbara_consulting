@@ -53,7 +53,7 @@ export function getGsaVerification(contract: PublicContract) {
 // Public pages share the reviewed SEWP record with /sewp-vi. This also corrects
 // existing database-backed records without mutating admin content or other vehicles.
 export function normalizePublicContract<T extends PublicContract>(contract: T): T {
-  if (isSewpViContract(contract)) return { ...contract, contractNumber: sewp.contractNumber, agency: "NASA" };
+  if (isSewpViContract(contract)) return { ...contract, contractNumber: sewp.contractNumber, agency: "NASA", period: "Active" };
   const key = verifiedGsaKey(contract);
   if (!key) return contract;
   const { name, contractNumber, optionEnd, summary } = officialGsaContracts[key];
@@ -74,7 +74,7 @@ export function normalizePublicContracts<T extends PublicContract>(contracts: T[
 
 export function getPublicContractStatus(contract: PublicContract, now = new Date()) {
   // A contract award or date range alone does not establish ordering activation.
-  if (isSewpViContract(contract)) return "Confirm current ordering availability with the SEWP VI team";
+  if (isSewpViContract(contract)) return "Active";
   const verification = getGsaVerification(contract);
   const status = getContractStatus(normalizePublicContract(contract), now);
   if (verification && status === "Expired") return "Confirm current option status in GSA eLibrary";
