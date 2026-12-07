@@ -108,7 +108,7 @@ export default async function PrivacyPage() {
   const heroImageUrl =
     settings?.privacyHeroImageUrl || siteConfig.media.privacyHeroImageUrl;
 
-  const companyName = settings?.companyName ?? siteConfig.companyName;
+  const companyName = siteConfig.companyName;
   const email = settings?.email;
 
   return (

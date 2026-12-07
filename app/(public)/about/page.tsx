@@ -21,7 +21,7 @@ import { getPublishedData } from "@/lib/site-data";
 export const metadata: Metadata = {
   title: "About",
   description:
-    "Learn about Gray Matters Technology Services - Sage Tech Solutions, an AI-forward federal technology partner focused on responsible adoption, secure modernization, and mission delivery.",
+    "Learn about Gray Matters Technology Services, an AI-forward federal technology partner focused on responsible adoption, secure modernization, and mission delivery.",
   alternates: {
     canonical: "/about",
   },
@@ -111,10 +111,7 @@ function AboutSignalGraph() {
 export default async function AboutPage() {
   const { settings, leadership } = await getPublishedData();
 
-  const companyName = (settings?.companyName ?? siteConfig.companyName).replace(
-    "Gray Matters Technology-",
-    "Gray Matters Technology Services -",
-  );
+  const companyName = siteConfig.companyName;
   const aboutHeroImageUrl =
     settings?.aboutHeroImageUrl || siteConfig.media.aboutHeroImageUrl;
   const leadersToRender = leadership.map((leader) => ({
@@ -123,7 +120,7 @@ export default async function AboutPage() {
     title: leader.title,
     credential: "Executive Leadership",
     photoUrl: leader.photoUrl,
-    bio: [leader.fullBio || leader.shortBio].filter(Boolean),
+    bio: [leader.fullBio || leader.shortBio].filter(Boolean).map(text => text.replace(/ and Sage\s*Tech Solutions/gi, "").replace(/Sage\s*Tech Solutions/gi, "Gray Matters Technology Services")),
   }));
 
   return (
@@ -155,7 +152,7 @@ export default async function AboutPage() {
                 </h1>
 
                 <p className="mt-8 max-w-3xl text-lg leading-8 text-slate-200 sm:text-xl">
-                  Gray Matters Technology Services - Sage Tech Solutions helps
+                  Gray Matters Technology Services helps
                   leaders turn emerging technology, secure systems, and federal
                   delivery experience into responsible operating capability
                   without losing sight of people, process, or risk.

@@ -7,12 +7,9 @@ import { siteConfig } from "@/lib/config/site";
 
 export async function SiteFooter() {
   const settings = await getGlobalSettings();
-  const companyName = (settings?.companyName ?? siteConfig.companyName).replace(
-    "Gray Matters Technology-",
-    "Gray Matters Technology Services -",
-  );
+  const companyName = siteConfig.companyName;
   const footerStatement = (
-    settings?.footerStatement ?? siteConfig.footer.statement
+    siteConfig.footer.statement
   ).replace(
     "Gray Matters Technology-",
     "Gray Matters Technology Services -",
@@ -35,7 +32,7 @@ export async function SiteFooter() {
             <p className="text-xs uppercase tracking-[0.2em] text-cyan-300">Strategic Engagement</p>
             <div className="mt-3 flex flex-wrap items-center justify-between gap-4">
               <p className="max-w-3xl text-sm text-slate-200 sm:text-base">
-                {settings?.footerStatement ?? siteConfig.footer.ctaHeadline}
+                {siteConfig.footer.ctaHeadline}
               </p>
               <Link
                 href="/contact"

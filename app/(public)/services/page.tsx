@@ -241,7 +241,7 @@ export default async function ServicesPage() {
         audienceType: "Federal agencies, public-sector partners, and mission technology teams",
       },
       description:
-        "Gray Matters Technology Services - Sage Tech Solutions helps agencies and partners assess AI readiness, modernize applications, automate workflows, strengthen cybersecurity readiness, and improve mission technology operations.",
+        "Gray Matters Technology Services helps agencies and partners assess AI readiness, modernize applications, automate workflows, strengthen cybersecurity readiness, and improve mission technology operations.",
     },
   ];
 
