@@ -38,7 +38,7 @@ const procurementPoints = [
   },
   {
     title: "Trusted Delivery",
-    body: "Discuss relevant experience, applicable contract scope and the performing entity with the procurement team.",
+    body: "The procurement team supports agency and partner inquiries about contract scope, relevant experience and delivery.",
     icon: ShieldCheck,
   },
 ];
@@ -59,10 +59,10 @@ const procurementSignals = gmtsDesignations;
 
 const pastClients = [
   "CIO",
-  "Department of Education",
-  "Department of State",
-  "Family & Youth Services Bureau",
-  "USDA Farm Service Agency",
+  "U.S. Department of Education",
+  "U.S. Department of State — Consular Affairs",
+  "U.S. Department of Health & Human Services — ACF, FYSB, RHY & APP",
+  "USDA Farm Service Agency (FSA)",
   "Defense Intelligence Agency",
   "Internal Revenue Service (IRS)",
   "U.S. Department of Labor — ETA and OCIO",
@@ -252,7 +252,7 @@ export default async function ContractsPage() {
                         <dt className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Entity &amp; access</dt>
                         <dd className="mt-2 text-sm leading-6 text-slate-200">
                           {verification ? (
-                            <>{verification.holder}. <a className="text-cyan-200 underline" href={verification.url} target="_blank" rel="noreferrer">Verify in GSA eLibrary</a>.</>
+                            <>{verification.holder}. <a className="text-cyan-200 underline" href={verification.url} target="_blank" rel="noreferrer">View in GSA eLibrary</a>.</>
                           ) : "Company-reported pathway. Confirm the applicable holder and prime or subcontract role with the procurement team."}
                         </dd>
                       </div>
