@@ -33,7 +33,6 @@ const sectionLinks = [
   ["contract", "Contract information"],
   ["services", "Category C services"],
   ["contacts", "Quotes, support & contacts"],
-  ["fair-opportunity", "Fair opportunity"],
   ["resources", "Ordering & resources"],
 ];
 
@@ -109,15 +108,6 @@ export default function SewpViPage() {
         </div>
       </Section>
 
-      <Section id="fair-opportunity" className="scroll-mt-32 border-t border-white/10">
-        <div className="max-w-5xl">
-          <p className={eyebrow}>A.1.13</p>
-          <h2 className={heading}>Fair opportunity and requests for quotes.</h2>
-          <div className="mt-8 space-y-6 text-base leading-8 text-slate-300">
-            {sewp.fairOpportunity.map((item, index) => typeof item.text === "string" ? <p key={index}>{item.text}</p> : <ol key={index} className="list-decimal space-y-3 pl-6 marker:text-cyan-300">{item.text.map((text) => <li key={text}>{text}</li>)}</ol>)}
-          </div>
-        </div>
-      </Section>
 
       <Section id="resources" className="scroll-mt-32 border-t border-white/10">
         <p className={eyebrow}>Federal agencies / Learn more</p>
@@ -133,7 +123,7 @@ export default function SewpViPage() {
             <h3 className="mt-4 text-2xl font-bold text-white">GMTS SEWP ordering guide</h3>
             <a href="/sewp-ordering-guide" className={`${linkStyle} mt-4`}>Read the SEWP VI ordering guide <ArrowUpRight size={16} aria-hidden="true" /></a>
             <p className="mt-4 text-base leading-7 text-slate-300">Find program support contacts and guidance for ordering through SEWP VI. The guide covers:</p>
-            <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300 marker:text-cyan-300"><li>SEWP overview and fair opportunity</li><li>Contact information</li><li>What&apos;s in scope for SEWP VI</li><li>Ordering process</li></ul>
+            <ul className="mt-4 list-disc space-y-2 pl-5 text-slate-300 marker:text-cyan-300"><li>SEWP overview</li><li>Contact information</li><li>What&apos;s in scope for SEWP VI</li><li>Ordering process</li></ul>
           </article>
         </div>
       </Section>

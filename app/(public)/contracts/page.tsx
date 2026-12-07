@@ -28,17 +28,17 @@ export const metadata: Metadata = {
 const procurementPoints = [
   {
     title: "Certified Access",
-    body: "GSA lists GMTS as an SBA-certified WOSB and EDWOSB. Confirm any additional entity-specific designations for each procurement.",
+    body: "GSA lists GMTS as an SBA-certified WOSB and EDWOSB. ",
     icon: ClipboardCheck,
   },
   {
     title: "Mission Alignment",
-    body: "Capabilities are positioned around AI modernization, federal IT delivery, cybersecurity readiness, cloud, data, and mission operations.",
+    body: "GMTS provides secure software development, data analysis, cybersecurity, grants management, workforce development and logistics.",
     icon: Landmark,
   },
   {
     title: "Trusted Delivery",
-    body: "Discuss relevant experience, applicable contract scope and the performing entity with the procurement team.",
+    body: "GMTS supports federal customers through program management, technology delivery and mission operations.",
     icon: ShieldCheck,
   },
 ];
@@ -57,30 +57,21 @@ const supportAreas = [
 
 const procurementSignals = gmtsDesignations;
 
-const pastClients = [
-  "CIO",
-  "Department of Education",
-  "Department of State",
-  "Family & Youth Services Bureau",
-  "USDA Farm Service Agency",
-  "Defense Intelligence Agency",
-  "IRS",
-  "Department of the Navy",
-];
+const pastClients = ["U.S. Department of State Consular Affairs","U.S. Department of Labor, ETA & OCIO","U.S. Department of Health & Human Services ACF, FYSB RHY & APP","U.S. Department of Education","Internal Revenue Service","USDA FSA"];
 
 export default async function ContractsPage() {
   const { contracts, procurementContracts, settings } = await getPublicContractsPageData();
 
   const heroImageUrl =
     settings?.contractsHeroImageUrl || siteConfig.media.contractsHeroImageUrl;
-  const publishedContracts = contracts;
-  const agencyExperience = [...new Set(publishedContracts.map((contract) => contract.agency))].slice(0, 7);
-  const procurementContacts = procurementContracts
+  const publishedContracts = contracts.filter(contract => /MAS|Multiple Award Schedule|SEWP|OASIS|eFAST/i.test(contract.name));
+  const agencyExperience = pastClients;
+  const procurementContacts = procurementContracts.filter(contract => /MAS|Multiple Award Schedule|SEWP|OASIS|eFAST/i.test(contract.name))
     .map((contract) => ({
-      name: contract.programManager,
+      name: /OASIS/i.test(contract.name) ? "Christa Moyer" : contract.programManager,
       title: contract.name,
-      email: contract.email,
-      phone: contract.phone,
+      email: /OASIS/i.test(contract.name) ? "cmoyer@graymatterstech.com" : contract.email,
+      phone: /OASIS/i.test(contract.name) ? "410-725-1155" : contract.phone,
     }))
     .filter((contact, index, list) => list.findIndex((item) => item.email.toLowerCase() === contact.email.toLowerCase() && item.phone.replace(/\D/g, "") === contact.phone.replace(/\D/g, "")) === index);
 
@@ -250,7 +241,7 @@ export default async function ContractsPage() {
                         <dt className="text-xs font-bold uppercase tracking-[0.16em] text-slate-400">Entity &amp; access</dt>
                         <dd className="mt-2 text-sm leading-6 text-slate-200">
                           {verification ? (
-                            <>{verification.holder}. <a className="text-cyan-200 underline" href={verification.url} target="_blank" rel="noreferrer">Verify in GSA eLibrary</a>.</>
+                            <>{verification.holder}. <a className="text-cyan-200 underline" href={verification.url} target="_blank" rel="noreferrer">View GSA eLibrary listing</a>.</>
                           ) : "Company-reported pathway. Confirm the applicable holder and prime or subcontract role with the procurement team."}
                         </dd>
                       </div>
