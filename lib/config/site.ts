@@ -14,7 +14,7 @@ export const siteConfig = {
     subtext:
       "Gray Matters Technology Services helps agencies and partners modernize systems, automate workflows, strengthen cybersecurity readiness, and apply practical AI across mission operations with disciplined delivery.",
     trustBadge:
-      "GMTS is listed by GSA as an SBA-certified WOSB and EDWOSB.",
+      "GMTS is a SBA-Certified WOSB and EDWOSB.",
     ctaPrimary: "Get in Touch",
     ctaSecondary: "Capabilities Statement",
   },

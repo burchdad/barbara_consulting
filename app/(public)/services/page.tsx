@@ -456,7 +456,7 @@ export default async function ServicesPage() {
             <div className="about-overview-panel grid gap-8 p-8 sm:p-10">
               <div>
                 <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                  GMTS designations listed by GSA
+                  SBA certifications
                 </p>
 
                 <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">

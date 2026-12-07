@@ -154,7 +154,7 @@ export default async function ContractsPage() {
               <div className="mt-8 grid gap-6 lg:grid-cols-2">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                    GMTS designations listed by GSA
+                    SBA certifications
                   </p>
                   <div className="mt-4 grid gap-3">
                     {procurementSignals.map((signal) => (
