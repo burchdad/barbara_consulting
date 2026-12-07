@@ -13,7 +13,7 @@ export const sageTechCage = "8HTM5";
 export const sageTechSbaProfile = "https://search.certifications.sba.gov/profile/XZPZCQAY8WD9/8HTM5";
 export const sageTechReportedDesignations = ["WOSB", "VOSB", "SDVOSB"];
 export const capabilityStatementNotice = "View contract vehicles and procurement contacts.";
-export const billPrattTitle = "Chief Technology Officer";
+export const billPrattTitle = "Former Director, Enterprise Technology Governance, DHS";
 export function normalizePublicPartnershipContact<T extends {name: string; organization: string}>(contact: T): T {
   return contact.name.trim().toLowerCase() === "bill pratt" ? { ...contact, organization: billPrattTitle } : contact;
 }

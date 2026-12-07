@@ -33,9 +33,7 @@ export function SiteNav({ brand }: SiteNavProps) {
   const pathname = usePathname();
   const [open, setOpen] = useState(false);
   const menuButtonRef = useRef<HTMLButtonElement>(null);
-  const brandLines = brand
-    .replace(" - Sage Tech Solutions", " / SageTech Solutions")
-    .split(" / ");
+  const brandLines = [brand];
 
   return (
     <header className="sticky top-0 z-50 border-b border-white/10 bg-black/70 backdrop-blur-xl" onKeyDown={(event) => {
@@ -62,7 +60,7 @@ export function SiteNav({ brand }: SiteNavProps) {
           </span>
         </Link>
 
-        <div className="ml-auto flex shrink-0 items-center gap-3">
+        <div className="mx-auto flex max-w-full flex-wrap items-center justify-center gap-2 sm:ml-auto sm:mr-0">
           <nav aria-label="Primary" className="hidden items-center gap-6 text-base font-semibold text-zinc-300 2xl:flex">
             {primaryNavItems.map((item) => (
               <Link
@@ -75,6 +73,7 @@ export function SiteNav({ brand }: SiteNavProps) {
             ))}
           </nav>
 
+          <a href="/contracts" className="2xl:hidden inline-flex min-h-10 items-center rounded-full border border-cyan-200/50 px-3 py-2 text-xs font-bold text-cyan-100">Contract Vehicles</a>
           <Link
             href={sewpViHref}
             className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-white transition hover:border-cyan-200/50 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-5"
@@ -103,7 +102,7 @@ export function SiteNav({ brand }: SiteNavProps) {
             initial={{ opacity: 0, y: -8 }}
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -8 }}
-            className="absolute right-4 top-[calc(100%+0.75rem)] w-[min(calc(100vw-2rem),24rem)] overflow-hidden rounded-lg border border-cyan-200/18 bg-[#05080b]/95 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:right-6 lg:right-8"
+            className="absolute right-4 top-[calc(100%+0.75rem)] w-[min(calc(100vw-2rem),24rem)] max-h-[calc(100dvh-10rem)] overflow-y-auto rounded-lg border border-cyan-200/18 bg-[#05080b]/95 shadow-[0_24px_80px_rgba(0,0,0,0.55)] backdrop-blur-xl sm:right-6 lg:right-8"
           >
             <nav aria-label="Additional" className="grid gap-4 p-4 text-right">
               <div className="grid gap-1 2xl:hidden">

@@ -16,7 +16,7 @@ import { siteConfig } from "@/lib/config/site";
 export const metadata: Metadata = {
   title: "Contact",
   description:
-    "Contact Gray Matters Technology Services - Sage Tech Solutions for AI consulting, federal IT modernization, contract vehicle questions, and mission technology support.",
+    "Contact Gray Matters Technology Services for AI consulting, federal IT modernization, contract vehicle questions, and mission technology support.",
   alternates: {
     canonical: "/contact",
   },
