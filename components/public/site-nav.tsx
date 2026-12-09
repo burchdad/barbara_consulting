@@ -74,6 +74,7 @@ export function SiteNav({ brand }: SiteNavProps) {
           </nav>
 
           <a href="/contracts" className="2xl:hidden inline-flex min-h-10 items-center rounded-full border border-cyan-200/50 px-3 py-2 text-xs font-bold text-cyan-100">Contract Vehicles</a>
+          <Link href="/news" className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-cyan-200/50 px-3 py-2 text-xs font-bold text-cyan-100 transition hover:bg-cyan-200/10">Major News</Link>
           <Link
             href={sewpViHref}
             className="inline-flex min-h-10 items-center whitespace-nowrap rounded-full border border-white/25 bg-white/[0.04] px-4 py-2 text-xs font-black uppercase tracking-[0.12em] text-white transition hover:border-cyan-200/50 hover:bg-cyan-200/10 hover:text-cyan-100 sm:px-5"
