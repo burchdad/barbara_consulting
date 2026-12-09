@@ -114,6 +114,25 @@ export default async function ContractsPage() {
           </div>
       </Section>
 
+      {/* ACTIVE PRIME CONTRACTS */}
+      <Section id="active-prime-contracts" className="py-8 sm:py-12">
+        <div className="about-overview-panel p-5 sm:p-8 lg:p-10">
+          <h2 className="text-2xl font-black uppercase tracking-wide text-cyan-100 sm:text-3xl">
+            Active Prime Contracts
+          </h2>
+          <div className="mt-5 grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
+            {agencyExperience.map((agency) => (
+              <span
+                key={agency}
+                className="border border-white/10 bg-black/25 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-200"
+              >
+                {agency}
+              </span>
+            ))}
+          </div>
+        </div>
+      </Section>
+
       {/* SUPPORT AREAS */}
       <Section className="py-20 lg:py-28">
         <div className="grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:items-center">
@@ -151,7 +170,7 @@ export default async function ContractsPage() {
                 ))}
               </div>
 
-              <div className="mt-8 grid gap-6 lg:grid-cols-2">
+              <div className="mt-8">
                 <div>
                   <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
                     SBA certifications
@@ -168,21 +187,7 @@ export default async function ContractsPage() {
                   </div>
                 </div>
 
-                <div>
-                  <p className="text-xs font-bold uppercase tracking-[0.22em] text-cyan-300">
-                    Contracting Agencies
-                  </p>
-                  <div className="mt-4 grid gap-3">
-                    {agencyExperience.map((agency) => (
-                      <span
-                        key={agency}
-                        className="border border-white/10 bg-black/25 px-4 py-3 text-xs font-bold uppercase tracking-[0.14em] text-slate-200"
-                      >
-                        {agency}
-                      </span>
-                    ))}
-                  </div>
-                </div>
+
               </div>
             </div>
           </Reveal>
