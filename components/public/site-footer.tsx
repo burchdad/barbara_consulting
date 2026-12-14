@@ -65,6 +65,7 @@ export async function SiteFooter() {
             <Link href="/about" className="hover:text-cyan-200">About Us</Link>
             <Link href="/partnerships" className="hover:text-cyan-200">Key Partnerships / Eco-Systems</Link>
             <Link href="/podcasts-webinars" className="hover:text-cyan-200">Podcasts & Webinars</Link>
+            <Link href="/news" className="hover:text-cyan-200">Major News</Link>
             <Link href="/careers" className="hover:text-cyan-200">Careers</Link>
             <Link href="/contact" className="hover:text-cyan-200">Contact</Link>
           </nav>
