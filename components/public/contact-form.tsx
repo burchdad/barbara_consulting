@@ -1,7 +1,7 @@
 "use client";
 
-import { useActionState } from "react";
-import { createContactSubmissionAction, type ContactFormState } from "@/lib/actions";
+import { useRef, useState, type FormEvent } from "react";
+import type { ContactFormState } from "@/lib/contact-submission";
 
 const initialState: ContactFormState = {
   success: false,
@@ -9,10 +9,40 @@ const initialState: ContactFormState = {
 };
 
 export function ContactForm() {
-  const [state, action, pending] = useActionState(createContactSubmissionAction, initialState);
+  const [state, setState] = useState<ContactFormState>(initialState);
+  const [pending, setPending] = useState(false);
+  const submitting = useRef(false);
+
+  async function submit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    if (submitting.current) return;
+    const form = event.currentTarget;
+    const fields = Object.fromEntries(new FormData(form));
+    submitting.current = true;
+    setPending(true);
+    setState(initialState);
+    try {
+      const response = await fetch("/api/contact", {
+        method: "POST",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify(fields),
+      });
+      const result: ContactFormState = await response.json();
+      if (typeof result.success !== "boolean" || typeof result.message !== "string" || result.success !== response.ok) {
+        throw new Error("Unexpected submission response");
+      }
+      setState(result);
+      if (result.success) form.reset();
+    } catch {
+      setState({ success: false, message: "We could not confirm your message was received. Please contact our team directly if the problem continues." });
+    } finally {
+      submitting.current = false;
+      setPending(false);
+    }
+  }
 
   return (
-    <form action={action} aria-busy={pending} className="space-y-4 border border-cyan-200/14 bg-black/25 p-6">
+    <form action="/api/contact" method="post" onSubmit={submit} aria-busy={pending} className="space-y-4 border border-cyan-200/14 bg-black/25 p-6">
       <div className="grid gap-4 sm:grid-cols-2">
         <div className="grid gap-2">
           <label htmlFor="contact-name" className="text-sm text-slate-200">Name (required)</label>
